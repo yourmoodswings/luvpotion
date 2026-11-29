@@ -1,0 +1,31 @@
+# Deployment proposal only. Not the active render.yaml. Paid service/disk activation requires approval.
+services:
+  - type: web
+    name: luvpotion-managed
+    runtime: node
+    plan: starter
+    branch: codex/render-launch
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/app.mjs
+    healthCheckPath: /api/health
+    disk:
+      name: luvpotion-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_ORIGIN
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SETTINGS_ENCRYPTION_KEY
+        sync: false
+      - key: VITE_SHARED_BACKEND
+        value: "true"

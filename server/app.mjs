@@ -1,3 +1,4 @@
+import {audienceService} from './audience.mjs';
 import {auctionService} from './live-auctions.mjs';
 import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
@@ -45,14 +46,17 @@ export function createApp({dataDir=process.env.DATA_DIR||path.join(root,'.data')
  if(['exhibitions','pages'].includes(kind)&&publish&&!result.slug)throw fail('An exhibition slug is required.');
  if(kind==='auctions'&&publish){live.validate(result);if(!result.productId||!Number.isFinite(Date.parse(result.startsAt))||!(Date.parse(result.endsAt)>Date.parse(result.startsAt))||!(Number(result.increment)>0))throw fail('Choose a product, opening/closing times and bid increment.');const p=publicRecords('products').find(p=>p.id===result.productId);if(!p||p.saleMode!=='auction'||!p.ready)throw fail('Publish a ready auction product first.');}
  return result;}
+ const audience=audienceService({db,input,json,sameOrigin,rate});
  const live=auctionService({db,publicRecords,input,body,json,sameOrigin,rate,origin,production,...auctionOptions});
  function lots(){live.close();const products=publicRecords('products');return publicRecords('auctions').filter(l=>l.enabled).map(l=>{const p=products.find(p=>p.id===l.productId&&p.ready&&p.saleMode==='auction');if(!p)return null;const bids=db.prepare('SELECT id,amount,bidder,at FROM bids WHERE lot=? ORDER BY amount DESC').all(l.id);const liveData=l.mode==='live'?live.describe(l):{};return {...productView(p),...liveData,id:l.id,productId:p.id,startsAt:Date.parse(l.startsAt),endsAt:Date.parse(l.endsAt),bids:liveData.bids||bids,minimumBid:liveData.minimumBid||(bids.length?bids[0].amount+Number(l.increment):Number(p.price))};}).filter(Boolean);}
  async function route(req,res){res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');const url=new URL(req.url,origin),p=url.pathname;const method=req.method;const ip=req.socket.remoteAddress||'unknown';
+ if(await audience.publicRoute(req,res,p))return;
  if(await live.route(req,res,p))return;
  if(p==='/api/health')return json(res,200,{ok:true,service:'luvpotion-admin',paymentsEnabled:false});
  if(p==='/api/content'&&method==='GET'){const artists=publicRecords('artists');return json(res,200,{products:publicRecords('products').map(p=>productView(p,artists)),artists,chapters:publicRecords('chapters'),exhibitions:publicRecords('exhibitions'),settings:publicRecords('settings')[0]||{},pages:publicRecords('pages'),auctions:lots(),shared:true});}
  if(p==='/api/admin/login'&&method==='POST'){sameOrigin(req);rate('login:'+ip,10);const data=await input(req);if(typeof data.password!=='string'||data.password.length>1024||!timingSafeEqual(scryptSync(data.password,salt,64),passwordHash))throw fail('Incorrect password.',401);const token=randomBytes(32).toString('hex'),csrf=randomBytes(24).toString('hex');db.prepare('DELETE FROM sessions WHERE expires<?').run(Date.now());db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(hash(token),csrf,Date.now()+8*3600000);res.setHeader('Set-Cookie',`lp_admin=${token}; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=28800${production?'; Secure':''}`);return json(res,200,{csrf});}
  if(p.startsWith('/api/admin/')){const auth=session(req);if(!auth)throw fail('Sign in to continue.',401);if(method!=='GET'){sameOrigin(req);if(req.headers['x-csrf-token']!==auth.csrf)throw fail('Refresh your session and try again.',403);}
+ if(await audience.adminRoute(req,res,p))return;
  if(await live.admin(req,res,p))return;
  if(p==='/api/admin/session')return json(res,200,{csrf:auth.csrf});
  if(p==='/api/admin/logout'&&method==='POST'){db.prepare('DELETE FROM sessions WHERE token=?').run(auth.token);res.setHeader('Set-Cookie','lp_admin=; HttpOnly; SameSite=Strict; Path=/api/admin; Max-Age=0');return json(res,200,{ok:true});}
