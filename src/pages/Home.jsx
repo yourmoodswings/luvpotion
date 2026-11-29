@@ -1,10 +1,29 @@
-import ExplorePaths from '@/components/ExplorePaths';
-import Reveal from '@/components/Reveal';
+import {useState} from 'react';
+import {AnimatePresence,motion as Motion,useReducedMotion} from 'framer-motion';
 import {Link} from 'react-router-dom';
-import './PlatformHome.css';
-export default function Home(){return <div className="ika-launch">
-<Reveal className="ika-brand"><div className="ika-brand-copy"><span className="ika-kicker">LUVPOTION / ART. STORIES. OBJECTS.</span><h1>Art worth<br/><em>falling for.</em></h1><p>LUVPOTION brings art projects to life through storytelling, thoughtful presentation and experiences that invite people to look closer.</p><div className="ika-links"><Link className="ika-primary" to="/ika">Discover IKA</Link><Link className="ika-secondary" to="/about">The idea behind LUVPOTION</Link></div><div className="ika-brand-foot"><span>CURRENTLY PRESENTING</span><span>IKA by Anietie James Ekiko</span></div></div><Link to="/exhibitions/metavase" className="ika-brand-image" aria-label="Discover IKA in METAVASE"><img src="/assets/ika/campaign.webp" alt="IKA painted vase presented alongside a model in the artist’s campaign"/><span>LUVPOTION PRESENTS <strong><img className="campaign-ika-mark" src="/assets/ika/document-ika-wordmark.webp" alt="IKA"/></strong> A new life for matter.</span></Link></Reveal>
-<ExplorePaths/>
-<Reveal className="brand-purpose-block"><span className="ika-kicker">WHY LUVPOTION EXISTS</span><h2>Good art deserves<br/>a meaningful encounter.</h2><p>We work with artists and art projects to find the presentation that brings their ideas into focus. From the story and exhibition to the film, digital experience and collection, every part helps people connect with the work.</p><Link className="ika-secondary" to="/about">Discover our approach</Link></Reveal>
-<Reveal className="ika-artist-intro"><img src="/assets/ika/aje.webp" alt="Anietie James Ekiko" loading="lazy"/><div><span className="ika-kicker">FEATURED ARTIST / IKA</span><h2>Anietie James Ekiko.<br/><em>AJE.</em></h2><p>Filmmaker. Storyteller. Maker. A creative practice that moves between cinema, painting, sculpture, and the possibilities of everyday materials.</p><Link className="ika-secondary" to="/artists">Enter the artist’s world</Link></div></Reveal>
-<Reveal className="ika-lived-in"><img src="/assets/ika/interior-study.webp" alt="Interior visualization of IKA on a timber shelf in warm natural light" loading="lazy"/><div><span className="ika-kicker">ART, IN EVERYDAY LIFE</span><h2>A presence.<br/><em>Not just a possession.</em></h2><p>A painted story, a sculptural form, a place in your world.</p><Link className="ika-secondary" to="/drops/metavase-flower-vase">Look closer at VASE 1</Link><small>Interior visualization from the artist’s presentation.</small></div></Reveal><Reveal className="ika-launch-end"><span className="ika-kicker">THIS IS LUVPOTION</span><h2>Art to encounter.<br/>Stories to enter.<br/><em>Objects to keep.</em></h2><Link className="ika-primary" to="/exhibitions">Explore the exhibitions</Link></Reveal></div>}
+import './PotionHome.css';
+const lenses=[
+{name:'The material',image:'front.webp',title:'A towel. Cement. A second life.',text:'Ordinary materials become a sculptural surface for stories.'},
+{name:'The memory',image:'paint-detail.webp',title:'Look closer. You might remember.',text:'Ali and Simbi return, painted into the surface of IKA.'},
+{name:'The maker',image:'aje.webp',title:'A filmmaker, thinking in matter.',text:'Meet Anietie James Ekiko. A practice across film, painting and sculpture.'}];
+export default function Home(){
+const [active,setActive]=useState(0),reduced=useReducedMotion(),lens=lenses[active];
+return <div className="potion-home">
+<section className="potion-opening">
+<div className="potion-edition"><span>INDEPENDENT ART & CULTURE</span><span>LOOK. FEEL. FALL IN.</span></div>
+<h1>Art worth<br/><em>falling</em> for.<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2v96M2 50h96M16 16l68 68M16 84l68-68"/></svg></h1>
+<div className="potion-intro"><p>We find the stories, spaces and experiences that bring people closer to art.</p><a href="#encounter" className="potion-pill">Find your first encounter <span aria-hidden="true">●</span></a></div>
+<div className="potion-canvas" id="encounter">
+<div className="potion-label"><span>LUVPOTION PRESENTS</span><strong>IKA</strong><span>BY ANIETIE JAMES EKIKO<br/>& COLLABORATING ARTISTS</span></div>
+<div className="potion-art"><AnimatePresence mode="wait"><Motion.img key={lens.image} src={'/assets/ika/'+lens.image} alt={lens.title} initial={{opacity:reduced?1:0,scale:reduced?1:1.04}} animate={{opacity:1,scale:1}} exit={{opacity:reduced?1:0}} transition={{duration:.25}}/></AnimatePresence><span>0{active+1} / IKA, VASE 1</span></div>
+<span className="potion-sticker" aria-hidden="true">A NEW<br/>WAY TO<br/><i>feel art.</i></span>
+<div className="potion-lens-copy" aria-live="polite"><span className="potion-micro">CHANGE YOUR PERSPECTIVE</span><h2>{lens.title}</h2><p>{lens.text}</p></div>
+<div className="potion-lenses" role="group" aria-label="Explore IKA perspectives">{lenses.map((item,i)=><button key={item.name} aria-pressed={active===i} onClick={()=>setActive(i)}><span>0{i+1}</span>{item.name}</button>)}</div>
+<Link to={active===2?'/artists':'/ika'} className="potion-enter">{active===2?'Meet the artist':'Enter the IKA story'}</Link>
+</div></section>
+<section className="potion-statement"><span className="potion-micro">THE IDEA BEHIND THE NAME</span><h2>A little curiosity.<br/>A deeper connection.<br/><em>That’s the potion.</em></h2><div><p>Art has a story. We give it a way to reach you. LUVPOTION works with artists to turn their projects into encounters worth your attention.</p><Link to="/about" className="potion-pill">Meet LUVPOTION <span aria-hidden="true">●</span></Link></div></section>
+<section className="potion-index"><header><span className="potion-micro">CHOOSE HOW YOU GET CLOSER</span><h2>Follow the feeling.</h2></header><div className="potion-paths">
+{[{url:'/exhibitions',img:'campaign.webp',tag:'01 / ENTER',title:<>Step into<br/>a story.</>,cta:'Explore the exhibitions',alt:'IKA campaign with model and sculptural vase'},{url:'/artists',img:'aje.webp',tag:'02 / MEET',title:<>Behind<br/>the work.</>,cta:'Discover the artists',alt:'Artist Anietie James Ekiko'},{url:'/drops',img:'rear.webp',tag:'03 / COLLECT',title:<>Live with<br/>what you love.</>,cta:'Browse the shop',alt:'Painted rear surface of IKA VASE 1'}].map(p=><Link key={p.url} to={p.url} className="potion-path"><img src={'/assets/ika/'+p.img} alt={p.alt} loading="lazy"/><span className="potion-path-number">{p.tag}</span><div><h3>{p.title}</h3><span>{p.cta}</span></div></Link>)}
+</div></section>
+<section className="potion-last"><span className="potion-micro">FROM FIRST GLANCE TO SOMETHING MORE</span><p>Stay<br/><i>curious.</i><span aria-hidden="true">✳</span></p><Link className="potion-pill" to="/ika">Discover the current project <span aria-hidden="true">●</span></Link></section>
+</div>}
