@@ -1,0 +1,26 @@
+/* Inline sizing keeps the original silhouette legible in links and body copy. */
+.lp-world .ika-wordmark {
+  display: inline-block;
+  width: 1.95em;
+  height: .88em;
+  max-width: 100%;
+  flex-shrink: 0;
+  vertical-align: -.06em;
+  background: currentColor;
+  mask: url('/assets/ika/ika-wordmark.png') center / contain no-repeat;
+  -webkit-mask: url('/assets/ika/ika-wordmark.png') center / contain no-repeat;
+  letter-spacing: normal;
+}
+.lp-world .document-wordmark.ika-wordmark,
+.lp-world .story-wordmark.ika-wordmark {
+  display: block;
+  width: min(250px, 65%);
+  height: auto;
+  aspect-ratio: 2.22;
+}
+.lp-world .story-wordmark.ika-wordmark { width: 150px; }
+.lp-world .courtyard-welcome > .ika-wordmark { width: 160px; height: 72px; }
+@media(max-width:750px) {
+  .lp-world .document-wordmark.ika-wordmark { width: 190px; }
+  .lp-world .story-wordmark.ika-wordmark { width: 125px; }
+}

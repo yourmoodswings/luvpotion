@@ -1,0 +1,33 @@
+.studio-sweep{position:relative;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:clamp(570px,calc(100svh - 76px),1040px);padding:5% 6% 7%;color:#fffdf5;background:url('/assets/ika/paper-grain.svg') 0 0/150px,radial-gradient(ellipse at 72% 30%,#ffe299,transparent 48%),linear-gradient(180deg,#9b6214,#d49826 63%,#eeb443 79%,#efb748);isolation:isolate}
+.sweep-copy{z-index:1;text-shadow:0 2px 18px #81400f35}
+.sweep-copy>span,.sweep-signature{font:600 11px/1.4 Arial;letter-spacing:.13em;text-transform:uppercase}
+.lp-world .potion-home .studio-sweep h1{color:inherit;font-size:clamp(64px,9vw,165px)!important;margin:.28em 0;line-height:.9!important}
+.sweep-copy p{max-width:34ch;font-size:clamp(16px,1.45vw,24px);line-height:1.45;margin:0 0 1.6em}
+.studio-sweep .sweep-copy a{display:inline-flex;align-items:center;padding:0 24px;background:#fffdf5;color:#292117;font:600 14px Arial;min-height:50px;border-radius:40px;text-shadow:none}
+.sweep-piece{position:relative;display:grid;place-items:center;isolation:isolate;justify-self:center;width:min(100%,clamp(292px,48svh,555px));aspect-ratio:3/4}
+.sweep-piece:before,.sweep-piece:after{content:'';position:absolute;bottom:8%;left:-29%;width:104%;height:7%;border-radius:50%;background:#74380075;filter:blur(14px);transform:rotate(5deg);z-index:-1}
+.sweep-piece:after{bottom:9.5%;left:18%;width:62%;height:4%;filter:blur(3px);background:#492401c4;transform:rotate(4deg)}
+.sweep-piece img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.sweep-signature{position:absolute;right:6%;bottom:4%;display:flex;align-items:center;gap:14px;letter-spacing:.06em}
+.sweep-signature .ika-wordmark{font-size:36px}
+.home-perspective{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:6%}
+.home-lens img{width:100%;aspect-ratio:1.1;object-fit:cover;display:block}
+.home-perspective :is(.potion-lens-copy,.potion-lenses,.potion-enter){position:static;width:auto;max-width:none;color:#222;transform:none}
+.home-perspective .potion-lenses{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}
+.home-perspective .potion-lenses button{border:1px solid #7777;color:#20221e;min-height:44px;padding:10px 12px}
+.home-perspective .potion-lenses button[aria-pressed=true]{background:#21231f;color:white}
+.home-perspective .potion-enter{display:inline-block;border-bottom:1px solid;padding:10px 0}
+@media(max-width:740px){
+.studio-sweep{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:12px;padding:7vw 6vw 5vw;min-height:calc(100svh - 132px);background-position:center}
+.lp-world .potion-home .studio-sweep h1{font-size:15vw!important;margin:.22em 0}
+.sweep-copy p{font-size:14px;margin-bottom:14px;max-width:38ch}
+.sweep-copy>span,.sweep-signature{font-size:9px}
+.studio-sweep .sweep-copy a{min-height:44px;font-size:13px}
+.sweep-piece{width:min(92%,clamp(158px,calc(75svh - 326px - 15vw),64vw));justify-self:center;align-self:end}
+.studio-sweep{background-image:url('/assets/ika/paper-grain.svg'),radial-gradient(ellipse at 65% 66%,#ffda86,transparent 53%),linear-gradient(165deg,#966016,#d4901d 46%,#f3b940)}
+.sweep-signature{position:static;justify-self:end;margin-top:7px}
+.sweep-signature .ika-wordmark{font-size:26px}
+.home-perspective{display:block;padding:7vw 6vw}
+.home-lens img{margin-bottom:22px}
+.home-perspective .potion-lenses button{font-size:11px;padding:8px}
+}
