@@ -1,0 +1,133 @@
+[
+  {
+    "id": "arthur",
+    "title": "The ship that lost 80 lives",
+    "community": "Niger Delta",
+    "place": "New Calabar & Barbados",
+    "kind": "Power & resistance",
+    "hook": "A ship’s record gives us two numbers. What happened between 348 and 268?",
+    "young": "In 1678, the crew of an English trading company forced 348 people aboard a ship called the Arthur. They were taken from the Niger Delta across the Atlantic Ocean to Barbados. Only 268 reached the island alive. The people who ran the ship counted them because they planned to sell them. Each person had a name and a life before that voyage. What would you want a history book to remember about them?",
+    "body": [
+      "The captain’s name was Robert Doegood. The man who kept the voyage journal signed his name George Hingston. We can name the ship, the Arthur, and its owner, England’s Royal African Company. Now try to find the names of all 348 people forced aboard. The voyage summary cannot give them to us.",
+      "In December 1677 the Arthur left England for New Calabar, in the Niger Delta of what is now Nigeria. The name can be confusing. New Calabar was a different trading location from Old Calabar on the Cross River. The ship’s destination after West Africa was Barbados, a Caribbean island under English rule.",
+      "English merchants financed the voyage. On the coast, traders sold captive people to the company’s representatives in exchange for goods. The journal kept accounts of the goods and the people bought. It gives us a close view of how a business made money from violence, and very little access to what the captives said to one another.",
+      "Imagine looking for one particular family in those figures. Were two of the people taken together siblings? Did a parent recognise a child among the others? A column that helps a merchant check a transaction offers no reliable answer to either question. We cannot supply those relationships from imagination.",
+      "The forced Atlantic crossing is known as the Middle Passage. The voyage record gives 348 people at departure and 268 alive on arrival in May 1678. The difference is 80 lives. The survivors faced sale into slavery in Barbados. Reaching land did not mean freedom.",
+      "Read the number 268 once more. If the story ends with the crossing, those people appear for the last time as survivors. But the people who financed the voyage intended to sell them. What looks like the end of a journey in a ship’s papers could be the beginning of another separation for a family.",
+      "Imagine a museum label beginning with the names of the men who ran the ship. Now imagine it beginning with the 348 people. Both labels can use the same documents. The choice of where to begin changes whose lives we notice.",
+      "A descendant searching for an ancestor and a historian tracing a company might open the same record. One can come away with a ship’s name, a route, a date and a count. The other may still have no way to identify a single relative. That difference is part of what the company left behind."
+    ],
+    "ask": "If you had one line on a memorial for this voyage, what would you write?",
+    "context": "The journal records the company’s side of the voyage. The database counts arrivals separately from people taken ashore. We use arrivals to describe survival.",
+    "source": "SlaveVoyages · voyage 9990, vessel and passenger counts",
+    "url": "https://legacy.slavevoyages.org/voyage/9990/variables",
+    "extra": [
+      [
+        "George Hingston · voyage journal, 1677–78, route and trade records",
+        "https://www.history.org.uk/files/download/8401/1307368036/Arthur_Translation.pdf"
+      ]
+    ],
+    "terms": "slavery slave trade Atlantic British European oppression colonialism Kalabari middle passage",
+    "action": "Write two short labels for this ship. Make one about the company and one about the captives. Circle the people who disappear from each account.",
+    "warning": "Enslavement and loss of life",
+    "heads": {
+      "0": "Whose names survived?",
+      "3": "What an account book can hide",
+      "6": "The first line of a history lesson"
+    }
+  },
+  {
+    "id": "benin",
+    "title": "The Benin Bronzes that stayed in Washington",
+    "community": "Edo",
+    "place": "Benin City",
+    "kind": "Power & resistance",
+    "hook": "Nigeria got 29 stolen works back. Nine stayed in Washington. How do you return something without moving it?",
+    "young": "Can you find the horse under the king? The Edo artists made the king much bigger than the horse so you would know who was in charge. Pictures like this once told stories at the palace in Benin City, in what is now Nigeria. In 1897 British troops attacked the city and stole thousands of objects. Some ended up in a museum in Washington. In 2022 the museum gave Nigeria ownership of 29 works. Twenty came home. Nigeria agreed to let the museum borrow the other nine. Imagine lending a book to a friend. It can sit on their shelf and still belong to you.",
+    "body": [
+      "Start at the king’s knees. Look between them, just below his hands. There’s a little face with two ears and a bridle. Follow the legs down. The horse carrying the king is so small you might have missed it altogether.",
+      "An Edo artist working nearly five centuries ago knew exactly how to draw your eye. The Ọba, the king, towers over his attendants. Two tiny figures fit into the upper corners. Size tells you where each person stands in the life of the court. You’ve just read a little of the history of Benin without reading a single word.",
+      "This is the Kingdom of Benin, centred on Benin City in present-day Edo State, Nigeria. The Republic of Benin is a different place. At the royal palace, members of a guild of metal casters made hundreds of panels like this one. Plaques covered wooden pillars from top to bottom. Many of the works we call the Benin Bronzes are brass. The name also takes in carved ivory and other materials.",
+      "In a photograph taken in 1897, British soldiers pose in Benin City. Look down at their feet. Across the ground lie plaques. The men who came to seize the city are now the biggest figures in the picture.",
+      "The story of that photograph began well before the camera arrived. Britain wanted greater control over trade in the region. In January 1897, a party of British officials and traders heading towards Benin City came under attack. Several members were killed. Britain called the military campaign that followed a “punitive expedition”. That phrase tells us how the British justified the attack. It leaves out what Britain stood to gain.",
+      "In February, British forces burned villages on the way to the capital. People fled their homes. Troops captured Benin City, looted the palace and seized thousands of objects. The city burned. Ọba Ovonramwen was later exiled to Calabar. We can look up the catalogue number of the photograph today, yet we still don’t know how many people died.",
+      "British officials saw a way to recover some of the cost of the invasion. They could sell what the troops had taken. Officers also received objects as spoils. Over the years, dealers, collectors and museums bought, sold and donated pieces of the royal court.",
+      "Take one brass rooster. A 1981 exhibition catalogue identified it as one of a group of roosters looted from Benin City. By then it belonged to New York collectors Paul and Ruth Tishman. In 1984 they sold their African art collection to the Walt Disney Company. Disney donated the collection to the Smithsonian in 2007.",
+      "Imagine a museum label that begins with the words “Gift of the Walt Disney Company”. You could read every word, walk away knowing who gave the rooster to the museum and never learn who took it from Benin. That is why it matters where a museum chooses to begin the story.",
+      "On 11 October 2022, in Washington, the Smithsonian’s National Museum of African Art transferred ownership of 29 works to Nigeria’s National Commission for Museums and Monuments. If you remember seeing a headline about 30 works that day, the National Gallery of Art contributed a separate piece.",
+      "Of the Smithsonian’s 29, twenty came home to Nigeria. With the permission of the Kingdom of Benin, nine stayed at the museum on long-term loan. Count the works that crossed the Atlantic and you get twenty. Count the works the Smithsonian gave up ownership of and you get all twenty-nine.",
+      "Picture a visitor coming back to Washington to see a favourite piece. They might recognise every mark on its surface. The change they need to look for is on the label. The museum had become the borrower.",
+      "For a teacher planning a class trip in Benin City, there’s a practical question left. Where can I take my pupils to see one? A transfer of ownership settles who can lend a work. It takes a place to show it, people to care for it and a way for children to get there before it becomes part of a school day.",
+      "And there’s another reason to bring the class. A child who has seen a commemorative head in a photograph might never guess that a carved ivory tusk could stand on top of it. The two belonged together on an ancestral altar. Many were separated in the looting. Put them back together and suddenly the opening in the top of the head makes sense.",
+      "In Benin City, artists still cast metal using a technique passed down through generations. One of them, Phil Omodamwen, made a new plaque for the Pitt Rivers Museum in Oxford. On one side he shows an ancestral altar before the invasion. On the other, a soldier pulls a plaque from a wall. Other soldiers pose with the loot.",
+      "Remember the men in the photograph? This time an Edo artist chose where they would stand, how big they would be and what we would see them doing. The people who carried away the plaques have become figures on one."
+    ],
+    "ask": "If your school could host the next exhibition, which school would you choose and who should tell the story?",
+    "context": "The 29 works belong to the Smithsonian transfer of 11 October 2022. The pictured plaque is a separate work in New York. The school exhibition is an invitation to imagine one.",
+    "source": "Smithsonian · Benin Bronzes, 1897 and the 2022 return",
+    "url": "https://africa.si.edu/exhibitions/benin-bronzes-ambassadors-oba",
+    "extra": [
+      [
+        "Pitt Rivers Museum · The Kingdom of Benin, photographs and Phil Omodamwen’s plaque",
+        "https://prm.web.ox.ac.uk/kingdom-benin"
+      ],
+      [
+        "The Metropolitan Museum of Art · Edo equestrian plaque, 1978.412.309",
+        "https://www.metmuseum.org/art/collection/search/310752"
+      ],
+      [
+        "Smithsonian Magazine · The brass rooster and the October 2022 transfer",
+        "https://www.smithsonianmag.com/smithsonian-institution/benin-bronzes-going-back-to-nigeria-180980917/"
+      ]
+    ],
+    "terms": "colonialism colonization british empire looting restitution edo heritage art theft",
+    "action": "Write two labels for the brass rooster. Start one in 2007 with the donation. Start the other in Benin City in 1897. Read them aloud. Who disappears from the first version?",
+    "warning": "Colonial violence and cultural theft",
+    "heads": {
+      "0": "Can you find the horse?",
+      "3": "What the photograph leaves out",
+      "6": "How a royal artwork reached Disney",
+      "9": "The day the museum became the borrower",
+      "12": "What would a child in Benin City see?",
+      "14": "The artist who put the soldiers on a plaque"
+    },
+    "evidence": "The soldiers appear in Pitt Rivers Museum photograph 1998.208.15.11. The museum also documents Phil Omodamwen’s contemporary response. Smithsonian Magazine traces the rooster’s history."
+  },
+  {
+    "id": "oloko",
+    "title": "Why were they counting her goats?",
+    "community": "Women’s War",
+    "place": "Oloko & Aba",
+    "kind": "Power & resistance",
+    "hook": "In 1929, a request to count a household became a question about who had the right to govern.",
+    "young": "In Oloko, a woman named Nwanyeruwa was asked to account for what she owned. Many women feared the British colonial government would make them pay a new tax. They gathered, sang and protested. Colonial forces killed women during the protests. Today we remember the Women’s War. If someone made a rule about your family, how would you make sure your family had a say?",
+    "body": [
+      "A count can sound harmless. How many people live here? How many animals do you keep? In November 1929, in Oloko in eastern Nigeria, a request like that carried a warning. Men were already paying tax. Women feared they would be next.",
+      "Nwanyeruwa was pressing oil when a man asked her to count her goats and sheep. The dispute became a matter for other women. They wanted to know what the figures would be used for and who had given the people collecting them that power.",
+      "Imagine answering the same question twice. A neighbour wants to know how many goats you have because one has wandered into her compound. An official wants the figure for a list and you have no say over what happens to it. The number is the same. The danger of giving it away has changed.",
+      "British colonial administrators had appointed local men known as warrant chiefs. The warrant was a document that gave a chief authority under colonial rule. Women who organised through markets and assemblies saw officials making decisions about their livelihoods with little room for them to challenge those decisions.",
+      "Women gathered in large numbers. They sang, danced and ridiculed officials in public. One form of protest is often translated as “sitting on a man”. Imagine facing your neighbours while they sing about how you have used your power. In other places people attacked colonial institutions and trading stores. Colonial forces killed dozens of women.",
+      "Consider what a song can do in a crowd. One person can put an accusation into a line that hundreds of others can repeat. A listener who goes back to her own market can carry both the charge and the tune. The official at the centre of the protest has lost the power to decide who gets to hear the complaint.",
+      "Some histories call these events the Aba riots. Others call them the Women’s War. The first name draws attention to disorder in one place. The second invites us to follow the women across towns and ask what they were organised to change. Which questions would you miss if you had only one name?",
+      "Start a school timeline with the moment a building is attacked and the first question is likely to be who damaged it. Start at the oil press and another question comes first. Who had the authority to count a woman’s property, and what could she do if she thought that authority was being abused?"
+    ],
+    "ask": "Who used to speak for traders or families in our town? How could people challenge a decision?",
+    "context": "The sources describe a feared tax and opposition to colonial authority. Reports differ on the number of people involved and killed across the region.",
+    "source": "Open University · women’s assemblies, protest and colonial repression",
+    "url": "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=160512&section=2.7",
+    "extra": [
+      [
+        "American Historical Association · accounts of the count and protest at Oloko",
+        "https://www.historians.org/resource/riot-or-rebellion-the-womens-market-rebellion-of-1929/"
+      ]
+    ],
+    "terms": "igbo ibibio colonialism colonisation taxes British women resistance warrant chiefs Aba riots",
+    "action": "Choose a decision affecting your school or market. List who makes it, who lives with it and whose voice is missing. Write one question for the next meeting.",
+    "warning": "Colonial repression and deaths",
+    "heads": {
+      "0": "The question at the oil press",
+      "4": "A crowd with a message",
+      "6": "Who gets to name what happened?"
+    }
+  }
+]

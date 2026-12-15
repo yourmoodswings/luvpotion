@@ -1,0 +1,42 @@
+{
+  "id": "school",
+  "title": "Should corporal punishment be abolished?",
+  "community": "Efik radio",
+  "place": "Calabar & Lagos",
+  "kind": "Then & now",
+  "hook": "A Calabar radio show asked that question in 1979. Three men were invited to debate it. Who would speak for the child?",
+  "young": "If a teacher walks into a noisy classroom and everyone goes quiet, how can you tell whether the children feel safe or scared? In 1979, a radio show in Calabar asked if schools should stop hitting children as punishment. The programme was in Efik. Three men were due to discuss it. Imagine they invited a fourth speaker. A pupil. What would you want that child to say?",
+  "body": [
+    "Picture a teacher walking into a noisy classroom with a cane. Before the first word of the lesson, every voice stops. Someone passing the door might call that good discipline.",
+    "Now sit in the back row. You missed a step in the maths lesson yesterday. You need to ask the teacher to go over it again. Would you put your hand up?",
+    "The two scenes describe the same room. The first tells us what the teacher can see. The second asks what a pupil is willing to risk. A little announcement in a Nigerian radio magazine raised a version of that question almost half a century ago.",
+    "On page 5 of the January 1979 Radio/TV Times, a cartoon shows a pupil bent over a desk. Above it, a headline asks whether schools should abolish corporal punishment. That means deliberately causing physical pain as a penalty, including by hitting a child with a cane.",
+    "Emmanuel Ikoh, an assistant producer at CRBS in Calabar, described the disagreement. Critics questioned whether beating a pupil corrected anything. They said it hurt the dignity of both people in the room. They also questioned how much respect a teacher earned by always reaching for the cane.",
+    "Some parents took a different position. They argued that even if adults seldom received physical punishment, that alone did not prove it was wrong to use it on children. Behind that argument was a question about power. Why should a child have less protection from pain than a grown person?",
+    "Ikoh announced a discussion on Mboho Nyin, a radio programme in Efik, for Saturday 20 January. Listeners who missed it were offered a repeat on Sunday. The notice promised a panel of three men. It named no pupil. What survives on this page is the invitation. We cannot tell from it what anyone said on air.",
+    "In May 2022, Lagos State announced a policy prohibiting corporal punishment in public and private schools. In March 2025 the state’s education commissioner publicly reminded teachers of the prohibition and spoke about counselling as an alternative.",
+    "Those dates tell us something precise. Nigerians were publicly questioning the cane decades before that Lagos announcement. Someone who remembers being told that everybody accepted flogging can now point to the disagreement in print.",
+    "There is a gap between the two records. Calabar and Lagos are different places. The magazine cannot tell us that the programme brought about the Lagos policy. And the day a government announces a rule may be different from the day a child feels safe enough to ask a question.",
+    "Try asking three people from different generations about their first week at school. What happened when someone came late? When a child misunderstood a sum? When a teacher got something wrong? Leave room for someone to say they would rather skip a question.",
+    "Then look for a dated handbook or a letter to parents. Put the date on the document beside the school years each person remembers. A rule, a teacher’s account and a pupil’s experience may give you three different dates. Each can help explain how a school changed.",
+    "Go back to the pupil in the last row. The teacher has put the cane away. A hand goes up. What does the teacher do next? That is the part of the story a policy announcement cannot write."
+  ],
+  "ask": "What did a teacher you trusted do when someone made a mistake? What would you keep or change today?",
+  "context": "The Calabar notice previews a programme. It does not tell us what aired, when the debate began or whether it influenced Lagos. The Lagos announcement alone cannot tell us what happened in every classroom across Nigeria.",
+  "source": "Emmanuel Ikoh · Radio/TV Times, January 1979, p. 5",
+  "url": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/6ad45d3e-437a-473e-aa52-17c5fd17699f/content#page=5",
+  "terms": "flogging schools school discipline cane caning corporal punishment efik education classroom mboho nyin nursery secondary primary then now",
+  "warning": "School discipline and physical punishment",
+  "heads": {
+    "0": "What a quiet room can hide",
+    "3": "The argument in Calabar",
+    "7": "Forty-three years later",
+    "10": "What changed at your school?"
+  },
+  "extra": [
+    [
+      "TheCable · 4 March 2025, the commissioner’s comments on counselling",
+      "https://www.thecable.ng/flogging-students-is-prohibited-in-lagos-schools-commissioner-warns-teachers/"
+    ]
+  ]
+}
