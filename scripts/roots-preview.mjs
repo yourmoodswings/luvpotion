@@ -36,7 +36,7 @@ export default function rootsPreview(){
     for(const f of ['-link.jpg','-post.png','-story.png',...(id==='benin'?[]:['-reel.mp4'])]){
      if(!existsSync('public/roots/share/'+id+f)) this.error('Missing Roots share asset: '+id+f)
     }
-    const url=base+'/roots/'+id
+    const url=base+'/roots/'+id+'/'
     const image=base+'/roots/share/'+id+'-link.jpg'
     const og={'og:site_name':'LUVPOTION','og:type':'article','og:url':url,'og:title':title,'og:description':description,'og:image':image,'og:image:width':'1200','og:image:height':'630','og:image:alt':title+' · LUVPOTION Roots'}
     const tags={description,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':image}

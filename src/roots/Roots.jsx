@@ -68,7 +68,7 @@ function Shelf(){
  return <><Link className="rp-listen" to="/roots/listen">Listen to Roots · Two podcast episodes ↗</Link><div className="rt-hero"><div><small>LUVPOTION / Roots · Then &amp; now</small><h1>Should corporal punishment be <i>abolished?</i></h1>
  <p>Did everyone really accept the cane? In 1979, a Calabar radio producer put the disagreement in print. Decades later, Lagos schools faced a different question. What takes its place?</p>
  <Link to="/roots/school">Read the school story ↗</Link></div><Link aria-label={school.title} to="/roots/school"><Print id="school"/></Link></div>
- <Link className="rt-today rt-featured" to="/roots/benin"><img src="/roots/benin-oba.jpg" alt=""/><small>Benin City · 1897–2022</small><strong>Nigeria got 29 Benin Bronzes back. Why did nine stay in Washington?</strong><span>Read &amp; listen ↗</span></Link>
+ <Link className="rt-today rt-featured" to="/roots/benin/"><img src="/roots/benin-oba.jpg" alt=""/><small>Benin City · 1897–2022</small><strong>Nigeria got 29 Benin Bronzes back. Why did nine stay in Washington?</strong><span>Read &amp; listen ↗</span></Link>
  <Link className="rt-today" to="/roots/linkup"><small>On the same page · 1979</small><strong>Before WhatsApp, you could send a voice note by radio</strong><span>Read the story ↗</span></Link>
  <Link className="rt-inside" to="/roots/jazz">On air in 1978 · Who played your favourite part? →</Link>
  <div className="rt-find"><h2>Find a story</h2><input type="search" aria-label="Search stories" placeholder="Try Tiv, Kano, pottery or music" value={q} onChange={e=>change('q',e.target.value)}/></div>

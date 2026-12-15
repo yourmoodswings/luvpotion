@@ -8,7 +8,7 @@ const formats={
 }
 function publicLink(id){
  const configured=import.meta.env.VITE_SITE_URL
- const url=new URL('/roots/'+id,configured||location.origin)
+ const url=new URL('/roots/'+id+'/',configured||location.origin)
  return url.protocol==='https:'&&!/^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(url.hostname)?url.href:''
 }
 export default function Share({story}) {
