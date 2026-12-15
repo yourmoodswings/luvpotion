@@ -8,7 +8,7 @@ export default function rootsPreview(){
   name:'luvpotion-roots-preview',
   configResolved(config){
    const env=loadEnv(config.mode,config.root,['VITE_SITE_URL','APP_ORIGIN','RENDER_EXTERNAL_URL'])
-   base=new URL(env.VITE_SITE_URL||env.APP_ORIGIN||env.RENDER_EXTERNAL_URL||'https://luvpotion.art').origin
+   base=new URL(env.VITE_SITE_URL||'https://luvpotion.art').origin
   },
   generateBundle: {order:'post',handler(_,bundle){
    const html=String(bundle['index.html'].source)
@@ -48,3 +48,4 @@ export default function rootsPreview(){
   }}
  }
 }
+
