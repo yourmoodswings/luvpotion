@@ -35,11 +35,12 @@ function Family({story}) {
 }
 function Reader({story:s}){
  const [long,setLong]=useState(true)
+ const [watch,setWatch]=useState(false)
  const next=stories[(stories.indexOf(s)+1)%stories.length]
  return <><Link className="rt-back" to="/roots">← All stories</Link>
- {!['school','benin'].includes(s.id)&&<Link className="rt-school" to="/roots/school">Corporal punishment · The 1979 debate →</Link>}
+ {!['school','benin','linkup'].includes(s.id)&&<Link className="rt-school" to="/roots/school">Corporal punishment · The 1979 debate →</Link>}
  <article className={'rt-layout rt-'+s.id}>
- <aside><Print id={s.id}/><small>Original illustration · LUVPOTION</small></aside>
+ <aside>{s.id==='linkup'?<div className="von-film">{watch?<iframe title="Your voice note had a timetable" src="https://www.youtube-nocookie.com/embed/JE5QSJ44HYg?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<button onClick={()=>setWatch(true)}><img src="/roots/share/linkup-story.png" alt=""/><span>▶ Watch the film · 47 sec</span></button>}<a href="https://youtube.com/shorts/JE5QSJ44HYg" target="_blank" rel="noreferrer">Open on YouTube ↗</a></div>:<><Print id={s.id}/><small>Original illustration · LUVPOTION</small></>}</aside>
  <div className="rt-text"><small>{s.kind} / {s.place}</small><h1>{s.title}</h1>
  <p className="rt-lede">{s.hook}</p>
  <section className="rt-prompt"><small>Why it matters today</small><p>{s.why}</p></section>
@@ -57,7 +58,7 @@ function Reader({story:s}){
  school:['End Corporal Punishment · Nigeria country report, schools section'],
  kwali:['Central Bank of Nigeria · ₦20 currency gallery'],
  daura:['The Journal of African History · The Bayajida Legend in Hausa Folklore']
- }[s.id]||[])].map((ref,i)=>{const url=i?s.extra?.[i-1]?.[1]:s.url;return <li key={ref}>{s.id==='benin'&&url?<a href={url} target="_blank" rel="noreferrer">{ref} ↗</a>:ref}</li>})}</ol></details>
+ }[s.id]||[])].map((ref,i)=>{const url=i?s.extra?.[i-1]?.[1]:s.url;return <li key={ref}>{['benin','linkup'].includes(s.id)&&url?<a href={url} target="_blank" rel="noreferrer">{ref} ↗</a>:ref}</li>})}</ol></details>
  <Family story={s}/><Link className="rt-next" to={'/roots/'+next.id}>{s.id==='school'?'From the same magazine page':'Read next'} · {next.title} →</Link></div></article></>
 }
 function Shelf(){
@@ -65,11 +66,10 @@ function Shelf(){
  const q=params.get('q')||'',type=params.get('type')||''
  const matches=stories.filter(s=>(!type||s.kind===type)&&fold([s.title,s.community,s.place,s.kind,s.terms,s.hook,s.description,s.why,s.young,...s.body].join(' ')).includes(fold(q)))
  const change=(key,value)=>{const copy=new URLSearchParams(params);if(value)copy.set(key,value);else copy.delete(key);set(copy,{replace:true})}
- return <><Link className="rp-listen" to="/roots/listen">Listen to Roots · Two podcast episodes ↗</Link><div className="rt-hero"><div><small>LUVPOTION / Roots · Then &amp; now</small><h1>Should corporal punishment be <i>abolished?</i></h1>
+ return <><Link className="rp-listen" to="/roots/listen">Listen to Roots · Two podcast episodes ↗</Link><Link className="rt-today rt-featured" to="/roots/linkup/"><img src="/roots/share/linkup-post.png" alt=""/><small>VON Link-Up · 1979</small><strong>Your voice note had a timetable</strong><span>Watch &amp; read ↗</span></Link><div className="rt-hero"><div><small>LUVPOTION / Roots · Then &amp; now</small><h1>Should corporal punishment be <i>abolished?</i></h1>
  <p>Did everyone really accept the cane? In 1979, a Calabar radio producer put the disagreement in print. Decades later, Lagos schools faced a different question. What takes its place?</p>
  <Link to="/roots/school">Read the school story ↗</Link></div><Link aria-label={school.title} to="/roots/school"><Print id="school"/></Link></div>
  <Link className="rt-today rt-featured" to="/roots/benin/"><img src="/roots/benin-oba.jpg" alt=""/><small>Benin City · 1897–2022</small><strong>Nigeria got 29 Benin Bronzes back. Why did nine stay in Washington?</strong><span>Read &amp; listen ↗</span></Link>
- <Link className="rt-today" to="/roots/linkup"><small>On the same page · 1979</small><strong>Before WhatsApp, you could send a voice note by radio</strong><span>Read the story ↗</span></Link>
  <Link className="rt-inside" to="/roots/jazz">On air in 1978 · Who played your favourite part? →</Link>
  <div className="rt-find"><h2>Find a story</h2><input type="search" aria-label="Search stories" placeholder="Try Tiv, Kano, pottery or music" value={q} onChange={e=>change('q',e.target.value)}/></div>
  <div className="rt-flex">{['',...new Set(stories.map(s=>s.kind))].map(t=><button key={t} aria-pressed={type===t} onClick={()=>change('type',t)}>{t||'All stories'}</button>)}</div>

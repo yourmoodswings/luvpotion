@@ -20,3 +20,9 @@
 .rt-plaque figcaption{font:14px/1.5 Arial;margin-top:10px;color:#604a39}
 .rt-benin .rt-evidence a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:980px){.rt-benin aside{display:none}}
+
+.rt .von-film{width:min(100%,350px);margin:auto;text-align:center}
+.rt .von-film :is(button,iframe,img){width:100%;display:block;aspect-ratio:9/16;border:0;padding:0;border-radius:12px;overflow:hidden}
+.rt .von-film button{position:relative;cursor:pointer;background:#170f0e}
+.rt .von-film span{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#efadca;color:#170f0e;padding:9px 16px;border-radius:22px;font:bold 14px Arial}
+.rt .von-film a{display:inline-block;margin:12px auto;font-weight:bold;color:inherit}

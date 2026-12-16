@@ -89,32 +89,48 @@
   },
   {
     "id": "linkup",
-    "title": "A voice note for the whole world",
+    "title": "Your voice note had a timetable",
     "community": "Voice of Nigeria",
     "place": "Ikoyi, Lagos",
     "kind": "Then & now",
-    "hook": "In 1979, you could send a voice message to a relative abroad. You had to be comfortable with strangers hearing it too.",
-    "young": "Imagine missing someone who lives far away. In 1979, you could record a greeting on a cassette and send it to a radio producer in Lagos. Your friend could hear your voice on a Wednesday. So could anyone listening to the station. Which words would tell your friend that the message was meant just for them?",
+    "hook": "Your auntie has heard the chorus. The woman it was meant for is fast asleep. Omo, how do you unsend something you just broadcast on the radio?",
+    "young": "A cassette was a little box with a strip of tape inside. You could record your voice on it. In 1979, people in Nigeria could send one to a radio programme called VON Link-Up. On Wednesdays at seven in the evening in Nigeria, friends abroad could tune in. Other people could hear the message too! We imagined Sunny Adé sending Onyeka a song this way. They really did sing Wait for Me together later. What would you say if your whole street could hear your message?",
     "body": [
-      "Imagine it is Wednesday. Somewhere outside Nigeria, somebody is tuning a radio, waiting for a familiar name. If the signal holds, they might hear a voice from home. If they miss the greeting, there is no button on the set that will play it again.",
-      "That scene is imagined. The invitation was real. In January 1979, on the very same magazine page that advertised a debate about the school cane, Voice of Nigeria explained how to send a greeting overseas.",
-      "The article began with a misunderstanding. A friend of the writer wanted to know whether the broadcaster’s external service belonged to the ministry responsible for foreign affairs. Other people had been sending requests intended for listeners abroad to the domestic service. Even getting a message to the right desk could be difficult.",
-      "The programme was called VON Link-Up. Someone living in Nigeria could write to the producer at Broadcasting House in Ikoyi, Lagos, with a greeting or a request for a record. A song chosen in one country could be dedicated to somebody in another.",
-      "But suppose there was a particular way your grandmother said your name. A presenter could read the words perfectly and still miss the thing that made you turn your head. The programme offered a second possibility.",
-      "If you were in Lagos, you could go to Broadcasting House and ask to be recorded. You could also send in a cassette carrying your own voice. The magazine gave a weekly time, Wednesday at 18:00 GMT, seven in the evening in Nigeria.",
-      "Think about the journey. Somebody had to make the recording, get it to the producer and let the listener know when to tune in. A whole broadcasting service sat between the person saying a name and the person who recognised it.",
-      "Today you can send that voice to one person in seconds. But what becomes of it when a phone breaks or a chat disappears? A message can arrive immediately and still be gone before a grandchild ever hears it.",
-      "Ask someone if they would like to record a greeting in the language they use at home. Agree on who may listen. Save a copy with a date and a short explanation of the words. A generation from now, the way they say your name might be the part someone most wants to hear."
+      "In our film, King Sunny Adé has a tune for Onyeka Onwenu in London. He puts it on tape. By the time it reaches the radio, Auntie is listening and Onyeka is asleep. We invented that whole exchange. The way the message travels comes straight from page five of Nigeria’s Radio/TV Times in January 1979.",
+      "The article opens with a woman trying to find the external service of the Federal Radio Corporation of Nigeria. Did ‘external’ mean she needed the Ministry of External Affairs? You can see how she got there.",
+      "The writer had heard requests for people overseas going to the domestic service. Voice of Nigeria was the broadcaster’s external service. If the person you wanted to reach lived abroad, getting your greeting to the right desk mattered.",
+      "VON Link-Up invited people living in Nigeria, whatever their nationality, to send greetings to friends and relatives outside the country. You could write to the producer at Broadcasting House in Ikoyi, Lagos, and ask for a message to be read or a particular record to be played.",
+      "Want them to hear you say it? You could visit Broadcasting House to be recorded. Or you could record yourself on a cassette and send the tape to the programme. That last option meant you could make the recording at home, even if you couldn’t get to the studio.",
+      "The published slot was Wednesday at 18:00 GMT, seven in the evening in Nigeria. Someone overseas had to work out the local time, tune in and catch the right part of the broadcast. Sending a tape was only half the job. How would you let your person know when to listen?",
+      "Miss it and the radio had no replay button. Our joke about trying again next Wednesday comes from that weekly schedule. The listing made no promise that a missed greeting would run again.",
+      "Imagine a presenter reading, ‘Your mother says she’s fine.’ Now imagine hearing your mother say it herself. You know the little laugh she does when she’s trying to stop you worrying. You might hear that laugh and decide to write back straight away.",
+      "Radio could carry a family nickname, a hometown accent or a greeting in the language you spoke in the kitchen. It also gave strangers a seat at the table. A dedication could be a lovely public gesture. A family matter? Better save that one for a letter.",
+      "Years later, Onwenu and Sunny Adé recorded Wait for Me. A poster from the Planned Parenthood Federation of Nigeria paired the two singers with the song’s lyrics about family planning. There’s a lovely reversal here. VON used a public broadcast to deliver a personal message. Their duet brought a conversation couples might have in private into popular music.",
+      "Today a voice note can sit unplayed for a week by choice. And when you change phones, the one recording of someone calling you by your childhood name can disappear with the old chat. If a younger cousin asked how your grandmother pronounced your name, could you play it for them?"
     ],
-    "heads": {
-      "0": "Wednesday, seven in the evening",
-      "3": "Three ways to reach home",
-      "7": "What will survive the next phone?"
-    },
+    "heads": [
+      "A chorus for an audience of one",
+      "The wrong inbox, 1979 edition",
+      "",
+      "Three ways to get on air",
+      "",
+      "Wednesday, 7 p.m. in Nigeria",
+      "",
+      "What a letter left out",
+      "",
+      "The duet they really did record",
+      "Which voice would you keep?"
+    ],
     "ask": "Which family greeting would you recognise even if you could not see the speaker?",
-    "context": "The article describes how the programme worked. The listener waiting by a radio and the grandmother are imagined examples.",
+    "context": "The broadcast instructions and time come from the magazine. The missed chorus, the London setting and Auntie’s reaction are fictional. The family planning poster documents the real duet.",
     "source": "Voice of Nigeria · Radio/TV Times, January 1979, p. 5, Let VON Link You Up",
     "url": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/6ad45d3e-437a-473e-aa52-17c5fd17699f/content#page=5",
-    "terms": "diaspora migration radio voice note cassette music Nigeria abroad family WhatsApp"
+    "terms": "diaspora migration radio voice note cassette music Nigeria abroad family WhatsApp",
+    "extra": [
+      [
+        "Wellcome Collection · Planned Parenthood Federation of Nigeria, Wait for Me poster, reference 772058i",
+        "https://wellcomecollection.org/works/p62u9vbk"
+      ]
+    ]
   }
 ]
