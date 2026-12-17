@@ -38,15 +38,15 @@ function Reader({story:s}){
  const [watch,setWatch]=useState(false)
  const next=stories[(stories.indexOf(s)+1)%stories.length]
  return <><Link className="rt-back" to="/roots">← All stories</Link>
- {!['school','benin','linkup'].includes(s.id)&&<Link className="rt-school" to="/roots/school">Corporal punishment · The 1979 debate →</Link>}
+ {!['school','benin','linkup','kwali'].includes(s.id)&&<Link className="rt-school" to="/roots/school">Corporal punishment · The 1979 debate →</Link>}
  <article className={'rt-layout rt-'+s.id}>
- <aside>{s.id==='linkup'?<div className="von-film">{watch?<iframe title="Your voice note had a timetable" src="https://www.youtube-nocookie.com/embed/JE5QSJ44HYg?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<button onClick={()=>setWatch(true)}><img src="/roots/share/linkup-story.png" alt=""/><span>▶ Watch the film · 47 sec</span></button>}<a href="https://youtube.com/shorts/JE5QSJ44HYg" target="_blank" rel="noreferrer">Open on YouTube ↗</a></div>:<><Print id={s.id}/><small>Original illustration · LUVPOTION</small></>}</aside>
+ <aside>{s.id==='kwali'?<><img style={{display:'block',width:'100%',maxHeight:'68vh',objectFit:'contain'}} src="/roots/kwali-cover.jpg" alt="Ladi Kwali at work. She’s on ₦20. Her pot? £5,500 asking price."/><small>Reconstruction based on a photograph by W. A. Ismay, courtesy of York Museums Trust (York Art Gallery).</small></>:s.id==='linkup'?<div className="von-film">{watch?<iframe title="Your voice note had a timetable" src="https://www.youtube-nocookie.com/embed/JE5QSJ44HYg?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<button onClick={()=>setWatch(true)}><img src="/roots/share/linkup-story.png" alt=""/><span>▶ Watch the film · 47 sec</span></button>}<a href="https://youtube.com/shorts/JE5QSJ44HYg" target="_blank" rel="noreferrer">Open on YouTube ↗</a></div>:<><Print id={s.id}/><small>Original illustration · LUVPOTION</small></>}</aside>
  <div className="rt-text"><small>{s.kind} / {s.place}</small><h1>{s.title}</h1>
  <p className="rt-lede">{s.hook}</p>
  <section className="rt-prompt"><small>Why it matters today</small><p>{s.why}</p></section>
  {s.warning&&<p className="rt-warning">Content note · {s.warning}</p>}
  <div className="rt-flex">{['Full story','Young readers'].map((v,i)=><button key={v} aria-pressed={long===(i===0)} onClick={()=>setLong(i===0)}>{v}</button>)}<Share story={s}/><button onClick={()=>window.print()}>Print</button></div>
- {['school','linkup'].includes(s.id)?<Player story={s}/>:(<div className="rt-audio"><small>{s.id==='benin'?'Listen · 45 seconds · LUVPOTION':'Listen · Short version · English · synthetic voice'}</small><audio aria-label={'Listen to '+s.title} controls preload="none" src={'/roots/'+s.id+'.mp3'}/></div>)}
+ {['school','linkup'].includes(s.id)?<Player story={s}/>:(<div className="rt-audio"><small>{s.id==='kwali'?'Listen · 19 seconds · LUVPOTION':s.id==='benin'?'Listen · 45 seconds · LUVPOTION':'Listen · Short version · English · synthetic voice'}</small><audio aria-label={'Listen to '+s.title} controls preload="none" src={'/roots/'+s.id+'.mp3'}/></div>)}
  {s.id==='benin'&&<figure className="rt-plaque"><a href="/roots/benin-oba.jpg" target="_blank" rel="noreferrer"><img width="504" height="625" src="/roots/benin-oba.jpg" alt="A brass plaque showing the Ọba on a small horse, with attendants on either side."/></a><figcaption>Brass plaque by Edo court artists, about 1540–1570. The Met, New York · 1978.412.309 · Public domain. This work is separate from the Smithsonian’s 29.</figcaption></figure>}
  <div className="rt-prose">{(long?s.body:[s.young]).map((p,i)=><div key={i}>{long&&s.heads?.[i]&&<h2>{s.heads[i]}</h2>}<p>{p}</p></div>)}</div>
  <button className="rt-inline" onClick={e=>{setLong(!long);e.currentTarget.closest('.rt-text').querySelector('.rt-flex').scrollIntoView()}}>{long?'Read the short version':'Read the longer story'} →</button>
@@ -56,9 +56,8 @@ function Reader({story:s}){
  <p>{s.context}</p>{s.evidence&&<p>{s.evidence}</p>}
  <ol>{[s.source,...(s.extra||[]).map(e=>e[0]),...({
  school:['End Corporal Punishment · Nigeria country report, schools section'],
- kwali:['Central Bank of Nigeria · ₦20 currency gallery'],
  daura:['The Journal of African History · The Bayajida Legend in Hausa Folklore']
- }[s.id]||[])].map((ref,i)=>{const url=i?s.extra?.[i-1]?.[1]:s.url;return <li key={ref}>{['benin','linkup'].includes(s.id)&&url?<a href={url} target="_blank" rel="noreferrer">{ref} ↗</a>:ref}</li>})}</ol></details>
+ }[s.id]||[])].map((ref,i)=>{const url=i?s.extra?.[i-1]?.[1]:s.url;return <li key={ref}>{['benin','linkup','kwali'].includes(s.id)&&url?<a href={url} target="_blank" rel="noreferrer">{ref} ↗</a>:ref}</li>})}</ol></details>
  <Family story={s}/><Link className="rt-next" to={'/roots/'+next.id}>{s.id==='school'?'From the same magazine page':'Read next'} · {next.title} →</Link></div></article></>
 }
 function Shelf(){
@@ -66,7 +65,7 @@ function Shelf(){
  const q=params.get('q')||'',type=params.get('type')||''
  const matches=stories.filter(s=>(!type||s.kind===type)&&fold([s.title,s.community,s.place,s.kind,s.terms,s.hook,s.description,s.why,s.young,...s.body].join(' ')).includes(fold(q)))
  const change=(key,value)=>{const copy=new URLSearchParams(params);if(value)copy.set(key,value);else copy.delete(key);set(copy,{replace:true})}
- return <><Link className="rp-listen" to="/roots/listen">Listen to Roots · Two podcast episodes ↗</Link><Link className="rt-today rt-featured" to="/roots/linkup/"><img src="/roots/share/linkup-post.png" alt=""/><small>VON Link-Up · 1979</small><strong>Your voice note had a timetable</strong><span>Watch &amp; read ↗</span></Link><div className="rt-hero"><div><small>LUVPOTION / Roots · Then &amp; now</small><h1>Should corporal punishment be <i>abolished?</i></h1>
+ return <><Link className="rp-listen" to="/roots/listen">Listen to Roots · Two podcast episodes ↗</Link><Link className="rt-today rt-featured" to="/roots/kwali/"><img src="/roots/kwali-cover.jpg" alt=""/><small>Gbagyi · Kwali, FCT</small><strong>She’s on ₦20. Her pot is listed for £5,500. Who was Ladi Kwali?</strong><span>Read &amp; listen ↗</span></Link><Link className="rt-today rt-featured" to="/roots/linkup/"><img src="/roots/share/linkup-post.png" alt=""/><small>VON Link-Up · 1979</small><strong>Your voice note had a timetable</strong><span>Watch &amp; read ↗</span></Link><div className="rt-hero"><div><small>LUVPOTION / Roots · Then &amp; now</small><h1>Should corporal punishment be <i>abolished?</i></h1>
  <p>Did everyone really accept the cane? In 1979, a Calabar radio producer put the disagreement in print. Decades later, Lagos schools faced a different question. What takes its place?</p>
  <Link to="/roots/school">Read the school story ↗</Link></div><Link aria-label={school.title} to="/roots/school"><Print id="school"/></Link></div>
  <Link className="rt-today rt-featured" to="/roots/benin/"><img src="/roots/benin-oba.jpg" alt=""/><small>Benin City · 1897–2022</small><strong>Nigeria got 29 Benin Bronzes back. Why did nine stay in Washington?</strong><span>Read &amp; listen ↗</span></Link>
