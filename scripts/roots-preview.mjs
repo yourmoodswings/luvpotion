@@ -29,11 +29,11 @@ export default function rootsPreview(){
 <itunes:author>LUVPOTION</itunes:author><itunes:category text="History"/><itunes:explicit>false</itunes:explicit>
 <itunes:image href="${podcast}roots-cover.jpg"/>${items}</channel></rss>`})
    this.emitFile({type:'asset',fileName:'roots/index.html',source:html.replace(/<title>.*?<\/title>/,'<title>Roots · Nigerian stories · LUVPOTION</title>')})
-   for(const story of ['school','first','more','power'].flatMap(data)){
+   for(const story of ['school','first','more','power','library'].flatMap(data)){
     const {id,title}=story
-    const {description,why,caption}=meta[id]
+    const {description,why,caption}=story.reading?story:meta[id]
     if(!why||!description||!caption||!story.hook) this.error('Incomplete Roots story: '+id)
-    for(const f of ['-link.jpg','-post.png','-story.png',...(id==='benin'||story.video?[]:['-reel.mp4'])]){
+    for(const f of ['-link.jpg','-post.png','-story.png',...(id==='benin'||story.video||story.reading?[]:['-reel.mp4'])]){
      if(!existsSync('public/roots/share/'+id+f)) this.error('Missing Roots share asset: '+id+f)
     }
     const url=base+'/roots/'+id+'/'

@@ -55,7 +55,7 @@ export default function Share({story}) {
  </div>
  <div className="rs-tools"><div className="rs-heading"><span>LUVPOTION / ROOTS</span><button aria-label="Close sharing" onClick={()=>ref.current.close()}>×</button></div>
  <h2>Share this story</h2>
- <div className="rt-flex">{Object.entries(formats).filter(([id])=>(!story.video&&story.id!=='benin')||id!=='reel').map(([id,[label]])=><button key={id} aria-pressed={id===format} onClick={()=>{if(id!==format){prepare(null);report('');setFormat(id)}}}>{podcast&&id==='reel'?'Podcast trailer':label}</button>)}</div>
+ <div className="rt-flex">{Object.entries(formats).filter(([id])=>(!story.reading&&!story.video&&story.id!=='benin')||id!=='reel').map(([id,[label]])=><button key={id} aria-pressed={id===format} onClick={()=>{if(id!==format){prepare(null);report('');setFormat(id)}}}>{podcast&&id==='reel'?'Podcast trailer':label}</button>)}</div>
  <p>{ratio} · {ext.toUpperCase()} · {format==='reel'?clip?'Three synthetic voices · Podcast trailer':'English narration with a synthetic voice':'Tap the artwork for a clean view. Tap again to return.'}</p>
  <div className="rt-flex">{native&&<button className="rs-send" onClick={send}>Share {ext==='mp4'?'video':'image'} ↗</button>}
  {file&&<a className="rs-file" href={src} download={download}>Download {ext.toUpperCase()} ↓</a>}</div>
