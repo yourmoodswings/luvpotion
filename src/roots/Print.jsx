@@ -15,6 +15,7 @@ const colors={
 }
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i))
 export default function Print({id}) {
+ if(id==='ghana-must-go')return <img className="rt-print" alt="" src="/roots/share/ghana-must-go-link.jpg"/>
  const [bg,sun,ink,light]=colors[id]
  return <svg aria-hidden="true" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" style={{background:bg}} className="rt-print">
  <circle cx="302" cy="222" r="183" fill={sun}/>

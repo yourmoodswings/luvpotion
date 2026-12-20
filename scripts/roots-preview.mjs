@@ -33,7 +33,7 @@ export default function rootsPreview(){
     const {id,title}=story
     const {description,why,caption}=meta[id]
     if(!why||!description||!caption||!story.hook) this.error('Incomplete Roots story: '+id)
-    for(const f of ['-link.jpg','-post.png','-story.png',...(id==='benin'?[]:['-reel.mp4'])]){
+    for(const f of ['-link.jpg','-post.png','-story.png',...(id==='benin'||story.video?[]:['-reel.mp4'])]){
      if(!existsSync('public/roots/share/'+id+f)) this.error('Missing Roots share asset: '+id+f)
     }
     const url=base+'/roots/'+id+'/'
