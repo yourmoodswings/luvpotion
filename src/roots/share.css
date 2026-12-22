@@ -2,3 +2,17 @@
 @media(max-width:700px){.rs-inner{display:block}.rs-preview{padding:12px}.rs-preview :is(img,video){max-height:32dvh}.rs-tools{padding:18px;gap:11px}.rt .rs-tools h2{font-size:29px}.rs-heading{order:-1}.rt .rs-heading button{position:absolute;right:10px;top:10px;background:#fff;color:#111}.rs-tools textarea{height:70px}.rs-big .rs-preview img{max-height:100dvh}}
 @media print{.rt .rs-box{display:none}}
 .rt .rt-description{font-size:17px;max-width:54ch;margin:-6px 0 24px;color:#524f42}.rt .rt-action{margin:20px 0 30px}.rt .rt-action p,.rt .rt-prompt p{font:21px/1.48 Georgia}.rt-evidence ol{list-style:decimal;margin:16px 0;padding-left:22px;font-size:14px}.rt-evidence li{margin-bottom:8px}.rt-evidence p{margin:0 0 10px}.rt .rt-inside:hover{text-decoration:underline}
+
+.rt .rs-box{border-radius:24px;background:#fff9f1;box-shadow:0 14px 70px #0004}
+.rs-preview{background:radial-gradient(ellipse at top,#6c4656,#211d20 85%)}
+.rs-preview :is(img,video){border-radius:12px;width:auto;max-width:100%;box-shadow:0 8px 25px #0004}
+.rt .rs-tools h2{margin:0;line-height:1.05;font-size:clamp(26px,3vw,42px)}
+.rs-actions,.rs-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rt .rs-actions button,.rt .rs-options button,.rt .rs-options .rs-file{font:600 14px/1.2 Arial;min-height:42px;padding:11px 14px}
+.rt .rs-actions .rs-send{background:#241f20;color:#ffc5dc;flex:1 0 auto;border-color:#241f20}
+.rt .rs-options .rs-file{background:transparent;color:#352331;text-decoration:underline;text-underline-offset:4px}
+.rt .rs-tools p[role=status]{font:14px/1.4 Arial;margin:0;color:#4e3941}
+.rs-tools details{border-top:1px solid #29172630;padding-top:10px;font:14px Arial}
+.rs-tools summary{cursor:pointer}
+.rs-big .rs-preview img{border-radius:0}
+@media(max-width:700px){.rt .rs-box:not(.rs-big){width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}.rs-preview :is(img,video){max-height:36dvh}.rs-tools{padding-bottom:max(18px,env(safe-area-inset-bottom))}.rt .rs-actions button{padding:10px 12px}.rs-heading span{font-size:11px}}

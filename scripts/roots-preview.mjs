@@ -1,3 +1,4 @@
+import {buildPages} from './search-pages.mjs'
 import {readFileSync,existsSync,statSync} from 'node:fs'
 import {loadEnv} from 'vite'
 
@@ -28,24 +29,16 @@ export default function rootsPreview(){
 <description>Nigerian history told through the everyday questions we still ask. Three synthetic voices in scripted conversation.</description>
 <itunes:author>LUVPOTION</itunes:author><itunes:category text="History"/><itunes:explicit>false</itunes:explicit>
 <itunes:image href="${podcast}roots-cover.jpg"/>${items}</channel></rss>`})
-   this.emitFile({type:'asset',fileName:'roots/index.html',source:html.replace(/<title>.*?<\/title>/,'<title>Roots · Nigerian stories · LUVPOTION</title>')})
-   for(const story of ['school','first','more','power','library'].flatMap(data)){
+   const stories=['school','first','more','power','library'].flatMap(data).map(s=>({...s,...meta[s.id]}))
+   for(const story of stories){
     const {id,title}=story
     const {description,why,caption}=story.reading?story:meta[id]
     if(!why||!description||!caption||!story.hook) this.error('Incomplete Roots story: '+id)
     for(const f of ['-link.jpg','-post.png','-story.png',...(id==='benin'||story.video||story.reading?[]:['-reel.mp4'])]){
      if(!existsSync('public/roots/share/'+id+f)) this.error('Missing Roots share asset: '+id+f)
     }
-    const url=base+'/roots/'+id+'/'
-    const image=base+'/roots/share/'+id+'-link.jpg'
-    const og={'og:site_name':'LUVPOTION','og:type':'article','og:url':url,'og:title':title,'og:description':description,'og:image':image,'og:image:width':'1200','og:image:height':'630','og:image:alt':title+' · LUVPOTION Roots'}
-    const tags={description,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':image}
-    const markup='<title>'+escapeHtml(title)+' · LUVPOTION Roots</title>\n<link rel="canonical" href="'+escapeHtml(url)+'">\n'+[...Object.entries(og).map(([k,v])=>'<meta property="'+k+'" content="'+escapeHtml(v)+'">'),...Object.entries(tags).map(([k,v])=>'<meta name="'+k+'" content="'+escapeHtml(v)+'">')].join('\n')
-    const article='<article><h1>'+escapeHtml(title)+'</h1><p>'+escapeHtml(story.hook)+'</p>'+story.body.map((p,i)=>(story.heads?.[i]?'<h2>'+escapeHtml(story.heads[i])+'</h2>':'')+'<p>'+escapeHtml(p)+'</p>').join('')+'</article>'
-    const source=html.replace(/<meta name="description"[^>]*>/,'').replace(/<title>.*?<\/title>/,()=>markup).replace('<div id="root"></div>',()=>'<div id="root">'+article+'</div>')
-    for(const suffix of ['.html','/index.html'])this.emitFile({type:'asset',fileName:'roots/'+id+suffix,source})
    }
+   buildPages(this,bundle,html,base,stories,escapeHtml)
   }}
  }
 }
-

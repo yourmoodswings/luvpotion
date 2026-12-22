@@ -24,26 +24,39 @@ export default function Share({story}) {
  const download='LUVPOTION-'+story.id+'-'+format+'.'+ext
  useEffect(()=>{
   if(!active)return
-  let stale=false
-  fetch(src).then(r=>{
+  const controller=new AbortController()
+  fetch(src,{signal:controller.signal}).then(r=>{
    if(!r.ok||!r.headers.get('content-type')?.includes(type))throw Error()
    return r.blob()
-  }).then(blob=>{if(!stale)prepare(new File([blob],download,{type}))})
-  .catch(()=>{if(!stale)report('The file could not load. Close this panel and retry.')})
-  return ()=>{stale=true}
+  }).then(blob=>{if(!controller.signal.aborted)prepare(new File([blob],download,{type}))})
+  .catch(()=>{if(!controller.signal.aborted)report('The file could not load. Close this panel and retry.')})
+  return ()=>{controller.abort()}
  },[src,active,download,type])
  function open(){
-  document.querySelectorAll('.rt audio').forEach(a=>a.pause())
-  report('');setActive(true);ref.current.showModal()
+  document.querySelectorAll('.rt audio, .rt video').forEach(a=>a.pause())
+  setFormat('story');report('');setActive(true);ref.current.showModal()
  }
  async function copy(text,what){
   try{await navigator.clipboard.writeText(text);report(what+' copied.')}
   catch{report('Select the text in the caption box to copy it manually.')}
  }
- const native=file&&navigator.share&&navigator.canShare?.({files:[file]})
+
+ let native=false
+ try{native=!!(file&&navigator.share&&navigator.canShare?.({files:[file]}))}catch{native=false}
+ const canCopy=ext==='png'&&!!window.ClipboardItem&&!!navigator.clipboard?.write
+ async function copyCard(){
+  try{
+   await navigator.clipboard.write([new ClipboardItem({'image/png':file})])
+   report('Card copied. Paste it into your Instagram Story.')
+  }catch{report('Image copying unavailable. Try sharing the card from your phone.')}
+ }
+ async function sendLink(){
+  try{await navigator.share({url:link,title:story.title})}
+  catch(e){report(e.name==='AbortError'?'Sharing cancelled.':'Use Copy link instead.')}
+ }
  async function send(){
-  try{await navigator.share({files:[file]});report('Share sheet closed.')}
-  catch(e){report(e.name==='AbortError'?'Sharing cancelled.':'Save the file, then attach it in your app.')}
+  try{await navigator.share({files:[file]});report('Use Copy link for the Instagram Link sticker.')}
+  catch(e){report(e.name==='AbortError'?'Sharing cancelled.':'This app could not share the file. Try Copy link.')}
  }
  return <><button className="rt-share-open" onClick={open}>Share story ↗</button>
  <dialog aria-label="Share story" className={'rs-box'+(expanded?' rs-big':'')} ref={ref}
@@ -56,13 +69,21 @@ export default function Share({story}) {
  <div className="rs-tools"><div className="rs-heading"><span>LUVPOTION / ROOTS</span><button aria-label="Close sharing" onClick={()=>ref.current.close()}>×</button></div>
  <h2>Share this story</h2>
  <div className="rt-flex">{Object.entries(formats).filter(([id])=>(!story.reading&&!story.video&&story.id!=='benin')||id!=='reel').map(([id,[label]])=><button key={id} aria-pressed={id===format} onClick={()=>{if(id!==format){prepare(null);report('');setFormat(id)}}}>{podcast&&id==='reel'?'Podcast trailer':label}</button>)}</div>
- <p>{ratio} · {ext.toUpperCase()} · {format==='reel'?clip?'Three synthetic voices · Podcast trailer':'English narration with a synthetic voice':'Tap the artwork for a clean view. Tap again to return.'}</p>
- <div className="rt-flex">{native&&<button className="rs-send" onClick={send}>Share {ext==='mp4'?'video':'image'} ↗</button>}
- {file&&<a className="rs-file" href={src} download={download}>Download {ext.toUpperCase()} ↓</a>}</div>
- <label>Social caption<textarea readOnly rows={4} value={caption} onFocus={e=>e.target.select()}/></label>
- <div className="rt-flex"><button onClick={()=>copy(caption,'Caption')}>Copy caption</button>
- {link&&<button onClick={()=>copy(link,'Story link')}>Copy link</button>}</div>
- {!link&&<p>Local preview. Public links appear on the hosted site.</p>}
- <p role="status">{message}</p></div></div>}
+ <div className="rs-actions">
+ {native&&<button className="rs-send" onClick={send}>Share {ext==='mp4'?'video':'card'} ↗</button>}
+ {canCopy&&<button disabled={!file} className={!native?'rs-send':''} onClick={copyCard}>Copy card</button>}
+ {link&&<button onClick={()=>copy(link,'Story link')}>Copy link</button>}
+ {link&&navigator.share&&!native&&<button onClick={sendLink}>Share link ↗</button>}
+ </div>
+ <p role="status">{message||(!file?'Preparing artwork…':format==='story'?
+ native?'Choose Instagram in the share sheet, then Stories if offered. Add the story URL with a Link sticker.':
+ canCopy?'Paste the copied card into Instagram Stories. Copy the link separately for the Link sticker.':'Download the card to add it to Instagram Stories. Copy the link for the Link sticker.':
+ format==='post'?'Use the portrait card for your feed. Copy the caption separately.':clip?'Three synthetic voices · Podcast trailer':'English narration with a synthetic voice')}</p>
+ <div className="rs-options">
+ <button onClick={()=>copy(caption,'Caption')}>Copy caption</button>
+ {file&&<a className="rs-file" href={src} download={download}>Download {ext.toUpperCase()} ↓</a>}
+ </div>
+ <details><summary>Preview caption · {ratio}</summary><label>Social caption<textarea readOnly rows={4} value={caption} onFocus={e=>e.target.select()}/></label></details>
+ </div></div>}
  </dialog></>
 }
