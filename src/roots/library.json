@@ -70,10 +70,29 @@
       [
         "The Metropolitan Museum of Art, Aksumite architecture",
         "https://www.metmuseum.org/essays/monumental-architecture-and-stelae-of-the-aksumite-empire"
+      ],
+      [
+        "Race photograph · unknown photographer via ANSA",
+        "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_1960_Olympics.jpg"
+      ],
+      [
+        "Finish photograph · unknown photographer",
+        "https://commons.wikimedia.org/wiki/File:Abebe_Bikila_maratona_olimpica_Roma_1960.jpg"
+      ],
+      [
+        "Ethiopian obelisk in Rome · Bair175",
+        "https://commons.wikimedia.org/wiki/File:Ethiopian_obelisk_in_Rome_1960.jpg"
+      ],
+      [
+        "Attribution-ShareAlike 3.0",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
       ]
     ],
     "description": "At the 1960 Olympic marathon, Abebe Bikila passed an ancient stone taken from Ethiopia by Italian troops. He brought home gold. The stone took another 45 years.",
-    "caption": "Which landmark in your town has a story visitors would miss?"
+    "caption": "Which landmark in your town has a story visitors would miss?",
+    "video": "o5rXrb1aqe4",
+    "filmCover": "/roots/abebe-bikila-cover.jpg",
+    "evidence": "Film credits. Race and finish photographs from Rome, 1960, via Wikimedia Commons. The 1960s photograph of the obelisk in Rome by Bair175 is reproduced with a gradient, titles and graphic overlays under CC BY-SA 3.0. The adapted photograph carries the same licence. The training, changing room and torch scenes are reconstructions."
   },
   {
     "id": "mbube",
