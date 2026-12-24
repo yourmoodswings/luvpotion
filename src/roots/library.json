@@ -1,5 +1,120 @@
 [
   {
+    "id": "royal-niger",
+    "title": "Did Britain buy Nigeria for £865,000?",
+    "place": "Nembe and Akassa, Bayelsa",
+    "community": "Nembe",
+    "year": "1895",
+    "display": "NEMBE|1895",
+    "kind": "History",
+    "reading": true,
+    "hook": "Five years after the deal, a British MP went looking for the money.",
+    "body": [
+      "On 19 July 1904, Mr Bayley stood up in the House of Commons with a perfectly reasonable shareholder’s question. Britain had paid £865,000 in a deal with the Royal Niger Company. What income had come back to the taxpayer from the shares?",
+      "Austen Chamberlain, the Chancellor of the Exchequer, needed three words to dispose of that assumption.",
+      "“No shares passed.”",
+      "So what exactly had Britain paid for? And how did a business get something so valuable that a government had to negotiate to take it back?",
+      "Start in the Niger Delta, decades before oil meant crude. Palm oil was a valuable industrial commodity. Getting it to the coast took knowledge of the waterways, access to producers, credit and relationships that could survive a bad season. Traders from Nembe, also called Brass in British accounts, made a living connecting inland markets with buyers on the coast.",
+      "Imagine you spend years building a route between farms and a port. Then one of your competitors gets a government licence to collect duties and police trade along the very route you use. When you disagree about a rule, whose officers will enforce it?",
+      "That was the danger in the arrangement Britain made on the Niger.",
+      "In 1879, British businessman George Goldie brought competing firms together in the United Africa Company. The business went through a change of name and raised capital from shareholders. In 1886 the British Crown gave the enterprise a royal charter. It became the Royal Niger Company.",
+      "Goldie was the organiser. Investors held shares. The British government granted the charter. Those were three different kinds of power. Owning a share gave an investor a stake in the company. It gave them no personal title to a house in Nembe or a farm along the Benue.",
+      "The company used agreements with African rulers to advance British territorial claims. Under the charter it could administer territory, operate courts, collect duties and maintain an armed force. It could also buy and sell goods for profit. Britain gained a way to extend its reach without immediately paying for a full colonial administration.",
+      "The charter formally forbade a trade monopoly. A rule against monopoly offered little comfort to the trader who could no longer compete. Company restrictions and the drive to deal directly with producers threatened to cut African intermediaries out of the business.",
+      "In January 1895, King Frederick William Koko and forces from Nembe attacked the company’s depot at Akassa. A depot was where the trading system became tangible. There were stores, supplies and workers there. People were killed and captives taken. In February a British expedition struck back against Nembe and neighbouring settlements.",
+      "The violence matters on both sides of that waterway. Employees at a company station paid with their lives for a dispute over a system they did not necessarily design. Families in the communities targeted in retaliation bore the cost of Britain’s defence of its interests.",
+      "There is a temptation to jump straight from the attack to the end of the charter and give Koko a neat victory. Four years separated those events. Britain was also competing with France for control of the interior and facing questions at home about what a private company should be allowed to do. Akassa exposed the conflict. It cannot by itself explain the transfer.",
+      "In 1899 Parliament debated compensation for ending the arrangement. The settlement covered the company’s surrender of administrative powers and the transfer of associated rights and assets. The charter ended and direct British administration took over in 1900. The business could carry on trading.",
+      "That is why Chamberlain had no share dividends to report in 1904. He explained that income from rights including land and mining went into the protectorate’s revenues. Britain would have to reckon with the cost of governing the territory too.",
+      "The £865,000 was real. The package included debt obligations as well as compensation and assets. Treating the entire figure as one cash payment to the company obscures what Britain took over. The transaction did not purchase the people or every piece of land inside the borders we know today. Lagos had its own colonial history. Britain would bring the northern and southern administrations together in 1914.",
+      "Now go back to the question in Parliament. A British MP could demand an accounting for what British taxpayers got. The agreement also placed a value on what the company gave up. Where in that calculation was the market a Nembe trader lost?",
+      "That is the question worth carrying away from the famous sum. When a business gets to enforce the rules its competitors live under, look at who can appeal, who has the power to investigate and who gets compensated when the arrangement falls apart."
+    ],
+    "heads": {
+      "4": "Follow the oil",
+      "7": "Who owned the company?",
+      "11": "The people who fought back",
+      "14": "Where the money went"
+    },
+    "young": "A British trading company got permission to make and enforce rules where it also did business. Traders from Nembe feared losing their livelihoods. An attack and a violent British response followed. Later Britain paid the company to give up its governing powers and took control itself. The people living there still had to fight for the right to govern themselves.",
+    "why": "Britain calculated what the company gave up. The same ledger tells us little about the markets that Nembe traders lost.",
+    "ask": "If a trader from Nembe could have put one question to Parliament in 1904, what should it have been?",
+    "action": "Ask a trader in your community who sets the rules for using the market and where a trader can appeal.",
+    "context": "The final question in the film imagines a Nembe trader addressing Parliament. The words “No shares passed” come from the parliamentary record.",
+    "source": "UK Parliament, 19 July 1904",
+    "url": "https://hansard.parliament.uk/Commons/1904-07-19/debates/cba9b4a8-b221-4a43-91a2-d48844677225/RoyalNigerCompany%E2%80%94PurchaseByTheGovernment",
+    "extra": [
+      [
+        "1899 parliamentary debate",
+        "https://hansard.parliament.uk/Commons/1899-07-19/debates/2ced8056-155c-4ee8-bd45-d60c2112b4cb/RoyalNigerCompanyBill"
+      ],
+      [
+        "National Library of Nigeria repository, p. 66 of the scan",
+        "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/027050a6-8422-4459-b1bc-1908c2849283/content#page=66"
+      ],
+      [
+        "Agricultural economics history, University of Minnesota archive",
+        "https://ageconsearch.umn.edu/record/135014/files/fris-1971-10-01-278.pdf#page=7"
+      ],
+      [
+        "Library of Congress, Nigeria country study",
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ni/nigeriacountryst00metz_0/nigeriacountryst00metz_0.pdf#page=67"
+      ],
+      [
+        "William Henry Crosse · trading station",
+        "https://www.igboarchives.com.ng/archives/royal-niger-company-station-with-soldiery/"
+      ],
+      [
+        "Crosse collection · group portrait",
+        "https://www.igboarchives.com.ng/archives/group-portrait-from-royal-niger-company/"
+      ],
+      [
+        "Christopher Wonder Osariemen · Boy working on palm oil in Niger Delta creeks, Bayelsa state 2.webm",
+        "https://commons.wikimedia.org/wiki/File%3ABoy_working_on_palm_oil_in_Niger_Delta_creeks%2C_Bayelsa_state_2.webm"
+      ],
+      [
+        "Christopher Wonder Osariemen · Fishermen and women in Brass Island, Bayelsa state 2.webm",
+        "https://commons.wikimedia.org/wiki/File%3AFishermen_and_women_in_Brass_Island%2C_Bayelsa_state_2.webm"
+      ],
+      [
+        "Nobleagege · Forcados River Burutu Delta State Nigeria.webm",
+        "https://commons.wikimedia.org/wiki/File%3AForcados_River_Burutu_Delta_State_Nigeria.webm"
+      ],
+      [
+        "Isaacayodele32 · Palmoil Production - Wikiloves Africa 2024.webm",
+        "https://commons.wikimedia.org/wiki/File%3APalmoil_Production_-_Wikiloves_Africa_2024.webm"
+      ],
+      [
+        "Andikan Efiok Eduok · Palm oil production documentation.webm",
+        "https://commons.wikimedia.org/wiki/File%3APalm_oil_production_documentation.webm"
+      ],
+      [
+        "Robert Barnes, illustration · King Koko in His War Canoe.png",
+        "https://commons.wikimedia.org/wiki/File%3AKing_Koko_in_His_War_Canoe.png"
+      ],
+      [
+        "British Government and Royal Niger Company · British stamps used at the Royal Niger Company, Burutu 1890s.jpg",
+        "https://commons.wikimedia.org/wiki/File%3ABritish_stamps_used_at_the_Royal_Niger_Company%2C_Burutu_1890s.jpg"
+      ],
+      [
+        "Hubert von Herkomer, portrait · Sir George Goldie.jpg",
+        "https://commons.wikimedia.org/wiki/File%3ASir_George_Goldie.jpg"
+      ],
+      [
+        "CC BY-SA 4.0",
+        "https://creativecommons.org/licenses/by-sa/4.0/"
+      ],
+      [
+        "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    ],
+    "description": "What did Britain get for £865,000? Follow the palm oil trade from Nembe to the Royal Niger Company’s depot at Akassa and the questions asked in Parliament.",
+    "caption": "If a trader from Nembe could have put one question to Parliament in 1904, what should it have been?",
+    "filmCover": "/roots/royal-niger-cover.jpg",
+    "evidence": "The film combines reconstructions with archive images and dated modern footage. The 1895 image of King Koko is an illustration. Modern footage was cropped, muted or excerpted. Nobleagege’s river footage is CC BY 4.0. Other adapted footage from Wikimedia Commons remains CC BY-SA 4.0."
+  },
+  {
     "id": "abebe-bikila",
     "title": "Abebe Bikila won barefoot. Why was Ethiopia’s obelisk in Rome?",
     "place": "Aksum, Ethiopia · Rome, Italy",
