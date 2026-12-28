@@ -1,4 +1,5 @@
 const pages = {
+ '/app/':['LUVPOTION app | Art, exhibitions and ROOTS','Install LUVPOTION, explore African art exhibitions, shop the collection and save ROOTS stories to your reading list.','CollectionPage'],
  '/':['LUVPOTION | Nigerian & African History Through Art','Explore African history through art, archival photographs and short films. Read ROOTS, meet Nigerian artists and discover exhibitions and collectible objects.','WebPage'],
  '/roots/':['ROOTS | Nigerian and African history stories | LUVPOTION','Read stories about African people, music, art and everyday life. Explore archival sources, short films and editions for young readers.','CollectionPage'],
  '/roots/listen/':['ROOTS podcast | LUVPOTION','Listen to stories of Nigerian radio, education and everyday life from the ROOTS archive.','CollectionPage'],
@@ -14,7 +15,7 @@ export function catalogue(stories){
  return {...pages,...Object.fromEntries(stories.map(s=>['/roots/'+s.id+'/',[s.title+' | LUVPOTION ROOTS',s.description,'Article',s.id,s.title]]))}
 }
 export function metadata(base,path,[title,description,type='WebPage',id,headline]){
- const url=base+path, image=base+(id?'/roots/share/'+id+'-link.jpg':'/luvpotion-social.png')
+ const url=base+path, image=base+(id==='ankara'?'/roots/ankara-horse.webp':id?'/roots/share/'+id+'-link.jpg':'/luvpotion-social.png')
  const org={'@type':'Organization','@id':base+'/#brand',name:'LUVPOTION',alternateName:'Luv Potion',url:base+'/',logo:base+'/luvpotion-logo.png',sameAs:['https://www.instagram.com/luvpotion.art/','https://www.tiktok.com/@luvpotion.art','https://www.youtube.com/@LUVPOTIONART','https://x.com/luvpotionart','https://www.facebook.com/61581083372363/']}
  const publisher={'@id':org['@id']}
  const site={'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'LUVPOTION',publisher}
@@ -32,3 +33,4 @@ export function metadata(base,path,[title,description,type='WebPage',id,headline
  tags:{description,'twitter:card':'summary_large_image','twitter:title':headline||title,'twitter:description':description,'twitter:image':image,robots:'index,follow,max-image-preview:large'},
  schema:JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}
 }
+

@@ -1,11 +1,5 @@
-import {catalogue,metadata} from './seo.mjs'
-import editorial from './roots/editorial.json'
-import school from './roots/school.json'
-import first from './roots/first.json'
-import library from './roots/library.json'
-import more from './roots/more.json'
-import power from './roots/power.json'
-const entries=catalogue([school,...first,...library,...more,...power].map(s=>({...s,...editorial[s.id]})))
+import {metadata} from './seo.mjs'
+import entries from 'virtual:pocket-index'
 export function syncHead(pathname){
  const path=pathname.replace(/\/?$/,'/')
  const add=(tag,attrs,text)=>{

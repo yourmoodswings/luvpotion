@@ -9,10 +9,11 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise
 self.addEventListener('fetch',event=>{
  const r=event.request,u=new URL(r.url)
  if(r.method!=='GET'||u.origin!==location.origin||u.search)return
- if(u.pathname==='/app'&&r.mode==='navigate'){
+ if((u.pathname==='/app'||u.pathname==='/app/')&&r.mode==='navigate'){
   event.respondWith(fetch(r).catch(()=>caches.match('/app')))
  }else if(shell.includes(u.pathname)&&u.pathname!=='/app'){
   event.respondWith(caches.open(version).then(async c=>(await c.match(r))||fetch(r)))
  }
 })
+
 

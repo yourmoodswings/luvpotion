@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 export function pocketWorker(){
- return {name:'pocket-worker',generateBundle:{order:'post',handler(_,bundle){
+ return {...compactIndex,name:'pocket-worker',generateBundle:{order:'post',handler(_,bundle){
   const files=new Set(['/index.html'])
   function include(name){
    if(files.has('/'+name))return
@@ -17,3 +17,19 @@ export function pocketWorker(){
   this.emitFile({type:'asset',fileName:'sw.js',source:source.replace('__VERSION__',createHash('sha256').update(source).digest('hex').slice(0,16))})
  }}}
 }
+import {catalogue} from '../src/seo.mjs'
+const compactIndex={
+ resolveId(id){if(id==='virtual:pocket-index')return '\0'+id},
+ load(id){
+  if(id!=='\0virtual:pocket-index')return
+  const read=(name)=>{
+   const path='src/roots/'+name+'.json'
+   this.addWatchFile(path)
+   return JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
+  }
+  const editorial=read('editorial')
+  const stories=['school','first','library','more','power'].flatMap(read)
+  return 'export default '+JSON.stringify(catalogue(stories.map(s=>({...s,...editorial[s.id]}))))
+ }
+}
+
