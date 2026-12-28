@@ -1,5 +1,67 @@
 [
   {
+    "id": "ankara",
+    "title": "One Ankara print, two meanings. Who’s the rival?",
+    "place": "Nigeria and Côte d’Ivoire",
+    "community": "Igbo women and Ivorian wearers",
+    "year": "August meetings",
+    "display": "JUMPING|HORSE",
+    "kind": "Art",
+    "reading": true,
+    "hook": "One group wears it to stand together. Another name for it challenges a rival.",
+    "body": [
+      "Imagine arriving at a women’s meeting with a bolt of cloth under your arm. You unroll it. Across the fabric, a horse is leaping through the air.",
+      "One woman looks at it and thinks of all the women she’ll be standing beside in August. Another knows the design by a name that translates as “I run faster than my rival.”",
+      "Same horse. A completely different meeting.",
+      "The encounter is imagined. The two readings are documented. In Nigeria, some Igbo women have chosen the Jumping Horse print as matching cloth for their August meetings, a way of showing that they belong together. In Côte d’Ivoire, one name for the design, Je cours plus vite que ma rivale, speaks to competition between women married to the same man.",
+      "How much of that could you learn by reading the label at the edge of the fabric?",
+      "Ankara is a familiar Nigerian name for a broad family of patterned prints. Pick one important branch, Dutch wax, and its history will take you to Java in present-day Indonesia.",
+      "In Javanese batik, a maker applies wax to parts of the cloth. When the cloth goes into dye, the covered sections resist the colour. Remove the wax and a pattern emerges. Repeating the process allows different colours and intricate layers of detail.",
+      "In the nineteenth century the Netherlands ruled much of what is now Indonesia. Dutch manufacturers saw an opportunity to reproduce the appearance of batik in large quantities. Machinery could repeat a pattern over long lengths of cloth. It also produced its own effects. Look closely at a wax print and you may see fine veins of colour where the resist cracked and dye got through.",
+      "European firms found customers in West Africa. One account of how batik travelled follows West African soldiers returning from service in the Dutch colonial army in the East Indies. Trade also carried cloth between ports. No one ship or returning soldier can stand in for every route by which people encountered these designs.",
+      "Imagine a factory producing thousands of yards of a new design. The first shipment sells slowly. A trader who knows her customers can refuse the next order. Or she can tell the supplier which colour people kept asking for, and which older pattern they still remember by name. That conversation determines what comes off the machine next.",
+      "In Lomé, Togo, women cloth traders known as the Nana Benz built businesses powerful enough to influence which prints circulated across the region. Their nickname referred to the Mercedes-Benz cars associated with their success. By the 1980s they were a major force in the city’s wax trade. Their advantage included knowing what customers wanted and securing access to desirable designs. A manufacturer could produce the cloth. A distributor with a network of buyers could make a particular design worth producing again.",
+      "The women buying and wearing the cloth added another layer. A name could turn a repeat pattern into a public message. Somebody could make a point at a gathering and leave everyone debating whether she had meant it. She could always say she just liked the colour.",
+      "Aṣọ ẹbí is a Yoruba expression often translated as family cloth. In contemporary use, friends and associations can also choose matching fabric. The tailor can give ten people ten different cuts, and a stranger can still tell who came together.",
+      "That makes the horse particularly interesting. At an August meeting, wearing the agreed print can turn a roomful of individuals into a visible association. In the Ivorian reading, a wearer can use the same motif to stand out against a rival. Neither meaning applies automatically to every woman wearing the print. The occasion and the people in the room do some of the talking.",
+      "A label might tell you that a particular bolt was printed in the Netherlands. It cannot tell you who chose it for an association, gave it a nickname, paid for it in instalments, cut it to fit or kept the last piece to make a little girl a matching dress.",
+      "Those contributions matter. So does the money. The person who creates a meaning for a pattern does not automatically own the machinery, control distribution or receive any of the manufacturer’s profit. The Nana Benz show what could happen when women gained leverage in the trade itself.",
+      "And African textile history goes far beyond industrial prints. A woven strip of kente, an indigo-dyed piece of adire and a length of printed Ankara have different histories. A discovery about one Dutch factory cannot settle the origin of African dress.",
+      "Next time someone brings out an old wrapper, try asking two questions. Where was it printed? And what did the women who wore it call it? You might need two different people to answer."
+    ],
+    "heads": {
+      "5": "A journey that begins with wax",
+      "9": "The buyer had a say",
+      "12": "The invitation sewn into a dress",
+      "14": "Who made it African?"
+    },
+    "young": "Artists in Java used wax to keep dye away from parts of cloth. European factories made printed versions. West African traders helped decide what would sell, and people named the patterns. One horse design could show a group of women standing together or send a cheeky message to a rival. Clothes can carry stories that never appear on their labels.",
+    "why": "A factory label tells you where a wrapper came from. A name passed between women tells you what it could say in a room.",
+    "ask": "What does your family call a print you grew up seeing?",
+    "action": "Ask someone who chose the cloth for a family occasion what the pattern meant to them.",
+    "context": "The opening conversation is imagined. Names and meanings vary between communities and wearers.",
+    "source": "Victoria and Albert Museum, Fabric of the African Diaspora",
+    "url": "https://www.vam.ac.uk/blog/museum-life/fabric-of-the-african-diaspora",
+    "extra": [
+      [
+        "Vlisco, Jumping Horse",
+        "https://vlisco.com/collections/jumping-horse"
+      ],
+      [
+        "Brighton Museums, Fashioning Africa",
+        "https://fashioningafrica.brightonmuseums.org/fashion/r6098-7/"
+      ],
+      [
+        "World Bank report on Togo, p. 120 of the scan",
+        "https://documents1.worldbank.org/curated/en/926311468119669280/pdf/537110ESW0Repl1B01PUBLIC01219120101.pdf#page=120"
+      ]
+    ],
+    "description": "Why the Jumping Horse print can mean unity at Igbo August meetings and rivalry in Côte d’Ivoire. Follow Dutch wax from Java to West Africa.",
+    "caption": "What does your family call this pattern?",
+    "filmCover": "/roots/ankara-cover.jpg",
+    "evidence": "The film shows the Jumping Horse design from the Vlisco catalogue, credited on screen. The people and settings are reconstructions."
+  },
+  {
     "id": "royal-niger",
     "title": "Did Britain buy Nigeria for £865,000?",
     "place": "Nembe and Akassa, Bayelsa",
