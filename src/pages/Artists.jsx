@@ -9,7 +9,7 @@ import {listArtists,getProducts} from '@/lib/storeApi';
 import {StatePanel} from '@/components/PageParts';
 import {foundingArtist,portfolioProjects} from '@/data/portfolios';
 
-export default function Artists(){const content=useContent();return <CreativePortfolio id={content?.settings?.foundingArtistId||'the-maker'}/>;}
+export default function Artists(){const content=useContent();return <><CreativePortfolio id={content?.settings?.foundingArtistId||'the-maker'}/></>;}
 export function ArtistProfile(){const {id}=useParams();return <CreativePortfolio key={id} id={id}/>;}
 function WorkDialog({work,onClose}){
  const dialog=useRef(null);

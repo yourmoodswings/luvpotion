@@ -19,17 +19,18 @@ return <div className="potion-home">
 <section className="studio-sweep">
  <div className="sweep-copy"><span>Independent art &amp; culture</span>
  <h1>Art worth<br/><em>falling</em> for.</h1>
- <p>We find the stories, spaces and experiences that bring people closer to art.</p>
+ <p>Discover African history through art. Meet the artists and explore their exhibitions.</p>
+ {import.meta.env.VITE_SHARED_BACKEND==='true'&&<Link to="/studio">Artist studio ↗</Link>}
  <Link to={url}>{action}</Link> <Link className="sweep-roots" to="/roots/">Explore ROOTS ↗</Link></div>
  <Link className="sweep-piece" to="/ika" aria-label="Discover IKA Vase 1">
- <Motion.img initial={reduced?false:{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:.65}} src="/assets/ika/front-cutout-v1.png" fetchPriority="high" alt="IKA Vase 1, painted with a Nigerian school scene"/>
+ <Motion.img initial={reduced?false:{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:.65}} srcSet="/pocket-ika.webp 450w, /assets/ika/front-cutout-v1.png 1300w" sizes="(max-width: 600px) 46vw, 55vw" src="/assets/ika/front-cutout-v1.png" fetchPriority="high" alt="IKA Vase 1, painted with a Nigerian school scene"/>
  </Link>
  <div className="sweep-signature"><IkaWordmark/> <span>Vase 1<br/>Anietie James Ekiko</span></div>
 </section>
-<section className="roots-front" aria-label="Featured ROOTS story">
-<Link to="/roots/benin/" className="roots-lead">
-<img src="/roots/benin-oba.jpg" alt="Edo brass plaque of the Ọba on horseback" />
-<div><small>ROOTS · BENIN CITY</small><strong>29 Benin Bronzes returned. Why did 9 stay in Washington?</strong><span>Read or listen · 45s audio ↗</span></div>
+<Link className="pocket-banner" to="/app"><b>LUVPOTION on your phone</b><span>Get the app ↗</span></Link><section className="roots-front" aria-label="Featured ROOTS story">
+<Link to="/roots/ankara/" className="roots-lead">
+<img src="/roots/ankara-horse.webp" alt="Jumping Horse wax print" />
+<div><small>ROOTS · NIGERIA & CÔTE D’IVOIRE</small><strong>One Ankara print, two meanings. Who’s the rival?</strong><span>Explore the story ↗</span></div>
 </Link>
 <Link to="/roots/" className="roots-all">Explore all ROOTS stories <span aria-hidden="true">→</span></Link>
 </section>
