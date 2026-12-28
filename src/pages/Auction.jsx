@@ -10,7 +10,7 @@ import {sharedRequired} from '../lib/sharedApi';
 export default function Auction(){
 
  if(sharedRequired)return <BiddingRoom/>
- return <section className="pocket auction-preview"><small>AUCTIONS / PREVIEW</small><h1>The collector’s room</h1><p>Bidding is closed. Explore the work and meet the artists before the next sale.</p><Link className="pocket-show" to="/exhibitions/metavase"><div><small>EXHIBITION</small><h2>IKA</h2><b>Visit the exhibition ↗</b></div><img src="/pocket-ika.webp" alt="Blue painted vase"/></Link><Link className="pocket-row" to="/drops">Shop available work ↗</Link><Link className="pocket-row" to="/artists">Meet the artists ↗</Link></section>
+ return <section className="pocket auction-preview"><small>AUCTIONS / PREVIEW</small><Notes section="auctions"/><h1>The collector’s room</h1><p>Bidding is closed. Explore the work and meet the artists before the next sale.</p><Link className="pocket-show" to="/exhibitions/metavase"><div><small>EXHIBITION</small><h2>IKA</h2><b>Visit the exhibition ↗</b></div><img src="/pocket-ika.webp" alt="Blue painted vase"/></Link><Link className="pocket-row" to="/drops">Shop available work ↗</Link><Link className="pocket-row" to="/artists">Meet the artists ↗</Link></section>
 }
 function BiddingRoom(){
  const [params,setParams]=useSearchParams(),[lots,setLots]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now()),[amount,setAmount]=useState(''),[name,setName]=useState(''),[session,setSession]=useState(null),[register,setRegister]=useState(false),[busy,setBusy]=useState(false),[accepted,setAccepted]=useState(false),[confirmation,setConfirmation]=useState(false),[filter,setFilter]=useState('All lots');
@@ -39,3 +39,5 @@ function BiddingRoom(){
  <div aria-live="polite" className="auction-feedback">{message}</div><details className="auction-details"><summary>Bidding & delivery</summary><p>{lot.terms||'Highest accepted bid at the stated closing time takes the lot. The server clock determines closing. No automatic bidding or time extensions.'}</p><p>{lot.delivery||'This preview has no payment or delivery.'}</p>{live&&<p>Pay the full winning bid through Paystack. Delivery charges or collection arrangements are described in the lot terms. Bids cannot be withdrawn through this page.</p>}</details><details className="auction-details"><summary>Bid history <span>{lot.bids.length}</span></summary><ol className="lp-bid-list">{lot.bids.slice(0,20).map(b=><li key={b.id}><span>{b.bidder}<small>{new Date(b.at).toLocaleString()}</small></span><strong>{price(b.amount)}</strong></li>)}</ol>{!lot.bids.length&&<p>Be the first to bid.</p>}</details></div></article>}</>}
  </div>;
 }
+
+import Notes from '../pages/Notes'

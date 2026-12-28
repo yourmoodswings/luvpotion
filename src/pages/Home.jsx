@@ -20,7 +20,7 @@ return <div className="potion-home">
  <div className="sweep-copy"><span>Independent art &amp; culture</span>
  <h1>Art worth<br/><em>falling</em> for.</h1>
  <p>Discover African history through art. Meet the artists and explore their exhibitions.</p>
- {import.meta.env.VITE_SHARED_BACKEND==='true'&&<Link to="/studio">Artist studio ↗</Link>}
+ {<Link to="/studio">Artist studio ↗</Link>}
  <Link to={url}>{action}</Link> <Link className="sweep-roots" to="/roots/">Explore ROOTS ↗</Link></div>
  <Link className="sweep-piece" to="/ika" aria-label="Discover IKA Vase 1">
  <Motion.img initial={reduced?false:{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:.65}} srcSet="/pocket-ika.webp 450w, /assets/ika/front-cutout-v1.png 1300w" sizes="(max-width: 600px) 46vw, 55vw" src="/assets/ika/front-cutout-v1.png" fetchPriority="high" alt="IKA Vase 1, painted with a Nigerian school scene"/>

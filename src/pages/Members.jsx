@@ -4,6 +4,7 @@ import {sharedRequired} from '../lib/sharedApi'
 import './members.css'
 
 async function api(path,method='GET',data){
+ if(!sharedRequired)return (await import('../lib/cloud')).cloud(path,method,data)
  const res=await fetch('/api/community/'+path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
  if(!res.headers.get('Content-Type')?.includes('application/json'))throw Error('Member service unavailable. Try again shortly.')
  const result=await res.json()
@@ -11,9 +12,9 @@ async function api(path,method='GET',data){
  return result
 }
 function useData(path){
- const [value,set]=useState(null)
+ const [state,update]=useState(null);const value=state?.path===path?state.value:null
  useEffect(()=>{let live=true
- if(sharedRequired&&path)api(path).then(x=>{if(live)set(x)}).catch(e=>{if(live)set({error:e.message})})
+ if(path)api(path).then(x=>{if(live)update({path,value:x})}).catch(e=>{if(live)update({path,value:{error:e.message}})})
  return()=>{live=false}
  },[path])
  return value
@@ -37,19 +38,19 @@ function Shows({rows=[],edit=false}){
 }
 export function CommunityShows(){
  const g=useData('gallery')
- if(!sharedRequired)return null
+
  return <section className="members inline"><div className="ms-row"><h2>Artist exhibitions</h2><Link className="ms-btn" to="/studio">Launch an exhibition ↗</Link></div>
  {g?.error?<p role="alert">{g.error}</p>:<Shows rows={g?.shows}/>}</section>
 }
 import {DeviceBookmark} from './Shelf'
 export function SaveStory({id,title}){
- return sharedRequired?<MemberBookmark id={id}/>:<DeviceBookmark id={id} title={title}/>
+ return <MemberBookmark id={id} title={title}/>
 }
-function MemberBookmark({id}){
+function MemberBookmark({id,title}){
  const data=useData('me'),lib=useData('library'),[marked,set]=useState(null),[err,fail]=useState('')
  const saved=marked??lib?.saved?.includes(id)
- if(!sharedRequired)return null
- if(!data?.me)return <Link to={'/account?story='+encodeURIComponent(id)}>Sign in to save</Link>
+
+ if(!data?.me)return <><DeviceBookmark id={id} title={title}/><Link to={'/account?story='+encodeURIComponent(id)}>Sign in to sync</Link></>
  return <><button disabled={!lib} onClick={async()=>{try{await api('bookmark',saved?'DELETE':'POST',{id});set(!saved)}catch(e){fail(e.message)}}}>{saved?'Saved ✓':'Save story'}</button>{err&&<span role="alert">{err}</span>}</>
 }
 function Library(){
@@ -82,7 +83,7 @@ function ExhibitionEditor({id}){
  <Form submit={async(d,action)=>{
  if(adding)throw Error('Wait for the artwork to load.')
  const payload={id,title:d.title,story:d.story,works,submit:action==='publish'||action==='submit',launch:action==='publish'}
- if(new Blob([JSON.stringify(payload)]).size>2000000)throw Error('This exhibition exceeds 2 MB. Use smaller artwork files.')
+ if(sharedRequired&&new Blob([JSON.stringify(payload)]).size>2000000)throw Error('This exhibition exceeds 2 MB. Use smaller artwork files.')
  const result=await api('shows','POST',payload)
  go(payload.launch?'/exhibitions/view/'+result.id:'/studio')
  }}>
@@ -119,10 +120,10 @@ function Screen({page}){
  if(!user||user.error)return <p role="status">{user?.error||'Opening account…'}</p>
  const artist=params.has('artist')||page==='studio'||page==='edit',join=page==='join',suffix=artist?'?artist=1':location.search
  if(!me)return <div className="ms-auth"><div><small>{artist?'Artist studio':'LUVPOTION / Membership'}</small><h1>{join?artist?'Join as an artist':'Create account':'Sign in'}</h1>
- <Form submit={async d=>{await api(join?'register':'login','POST',d)
+ {join&&!sharedRequired&&<p>Registration is currently limited to the LUVPOTION team while we set up confirmation emails. You can still explore exhibitions and save stories on this device.</p>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
  const target=params.get('story')
- if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});go('/roots/'+target+'/');return}
- go(artist?'/studio':page==='shelf'?'/account/shelf':'/account',{replace:true,state:{signedIn:true}});if(location.pathname===(artist?'/studio':page==='shelf'?'/account/shelf':'/account'))window.location.reload()
+ if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});window.location.replace('/roots/'+target+'/');return}
+ window.location.replace(artist?'/studio':page==='shelf'?'/account/shelf':'/account')
  }}>
  {join&&field('Display name','name')}{field('Email','email','',254,true,'email')}{field('Password · at least 12 characters','password','',256,true,'password')}
  <div className="ms-row"><button>{join?'Create account':'Sign in'}</button><Link to={(join?'/account':'/join')+suffix}>{join?'Already a member? Sign in':'Create account'}</Link></div>
@@ -136,8 +137,7 @@ function Screen({page}){
  }}>{field('Display name','name',me.name)}{field('City or region','city',me.city,90,false)}{story('Biography · required for artists','bio',me.bio,800,artist)}
  <label><input type="checkbox" name="artist" defaultChecked={artist||!!me.artist}/> List my name, city and biography in Artists</label>
  <p>Removing your public profile returns your exhibitions to drafts.</p><button>{artist?'Save and open studio':'Save profile'}</button></Form></>
- return <><small>My account</small><h1>{me.name}</h1><div className="ms-row"><Link to="/account/profile">Edit profile</Link><button onClick={async()=>{await api('logout','POST',{});window.location.assign('/account')}}>Sign out</button></div>
+ return <><small>My account</small>{me.admin&&<Link to="/admin">Publishing desk ↗</Link>}<h1>{me.name}</h1><div className="ms-row"><Link to="/account/profile">Edit profile</Link><button onClick={async()=>{await api('logout','POST',{});window.location.assign('/account')}}>Sign out</button></div>
  <div className="ms-grid">{[['/account/shelf','My shelf','Saved ROOTS stories'],['/studio',me.artist?'My studio':'Become an artist','Manage your portfolio and exhibitions'],['/account/orders','Orders','Order links on this device']].map(([to,title,note])=><article key={to}><h2><Link to={to}>{title} ↗</Link></h2><p>{note}</p></article>)}</div></>
 }
 export default function Members({page}){return <section className="members"><Screen page={page}/></section>}
-

@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
-import {sharedRequired} from '../lib/sharedApi'
+
 import {Shelf} from './Shelf'
 
 function Install(){
@@ -30,9 +30,8 @@ export default function Pocket(){
  <div><small>ROOTS / TEXTILES</small><h2>One print,<br/><em>two meanings.</em></h2><p>What does matching Ankara say in Nigeria and Côte d’Ivoire?</p><b>Read the story ↗</b></div></Link>
  <Link className="pocket-show" to="/exhibitions/metavase"><div><small>EXHIBITION</small><h2>IKA</h2><p>Anietie James Ekiko</p><b>Enter the show ↗</b></div><img alt="IKA Vase 1" src="/pocket-ika.webp"/></Link>
  <nav aria-label="Collect"><Link to="/drops">Shop <span>↗</span></Link><Link to="/auctions">Auctions <span>↗</span></Link></nav>
- {sharedRequired?<><Link className="pocket-row" to="/account/shelf">My reading list ↗</Link><Link className="pocket-row" to="/join?artist=1">Create an artist profile ↗</Link><Link className="pocket-row" to="/studio">Artist studio ↗</Link></>:<Shelf/>}
+ <><Link className="pocket-row" to="/account/shelf">Synced reading list ↗</Link><Link className="pocket-row" to="/join?artist=1">Create an artist profile ↗</Link><Link className="pocket-row" to="/studio">Artist studio ↗</Link></><Shelf/><Link className="pocket-row" to="/account">Account ↗</Link>
  <Link className="pocket-row" to="/artists">Meet the artists ↗</Link>
  <Link className="pocket-row" to="/roots/">Explore the ROOTS library ↗</Link>
  </div>
 }
-

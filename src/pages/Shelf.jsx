@@ -20,5 +20,5 @@ export function DeviceBookmark({id,title}){
 }
 export function Shelf(){
  const entries=read()
- return <section><h2>Reading list</h2>{entries.length?<><small>ON THIS DEVICE</small>{entries.map(s=><Link className="pocket-row" key={s.id} to={'/roots/'+s.id+'/'}>{s.title} ↗</Link>)}</>:<Link className="pocket-row" to="/roots/">Save a ROOTS story to find it here ↗</Link>}</section>
+ return <section><h2>On this device</h2>{entries.length?<>{entries.map(s=><Link className="pocket-row" key={s.id} to={'/roots/'+s.id+'/'}>{s.title} ↗</Link>)}</>:<Link className="pocket-row" to="/roots/">Save a ROOTS story to find it here ↗</Link>}</section>
 }
