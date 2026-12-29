@@ -1,0 +1,9 @@
+.hub .lp-edit fieldset{padding:0;margin:18px 0;min-width:0;border:0}
+.hub .lp-edit .lp-manuscript{min-height:45vh;font:20px/1.65 Georgia,serif;padding:24px;resize:vertical}
+.lp-edit .lp-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+.hub .lp-meta label{margin:10px 0;min-width:0}
+.hub .lp-meta textarea{min-height:110px}
+.hub .lp-meta img{max-height:200px}
+.hub .lp-edit blockquote,.rt blockquote{border-left:4px solid #ef99be;padding-left:20px;font:italic 1.25em Georgia}
+.hub .lp-edit a{text-decoration:underline}
+@media(max-width:700px){.lp-edit .lp-meta{grid-template-columns:1fr}.hub .lp-edit .lp-manuscript{padding:14px;font-size:18px}}

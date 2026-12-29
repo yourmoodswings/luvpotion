@@ -1,3 +1,4 @@
+import {published,mergeStories} from './publishing'
 import {createClient} from '@supabase/supabase-js'
 import entries from 'virtual:pocket-index'
 
@@ -75,7 +76,7 @@ export async function cloud(path,method='GET',d={}){
  }
  if(path==='library'){
   const marks=user?await result(db.from('bookmarks').select('story').eq('owner',user.id)):[]
-  return {stories,saved:marks.map(x=>x.story)}
+  const list=mergeStories(stories,await published('roots').catch(()=>[]));return {stories:list,saved:marks.map(x=>x.story).filter(id=>list.some(s=>s.id===id))}
  }
  if(path==='me'){
   if(!user)return {me:null}

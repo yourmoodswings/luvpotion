@@ -1,3 +1,5 @@
+import {useContext} from 'react'
+import {SiteSettings} from './Publisher'
 import ObjectSpotlight from '@/components/ObjectSpotlight';
 import {portfolioProjects} from '@/data/portfolios';
 import {useContent} from '@/contexts/ContentContext';
@@ -8,7 +10,7 @@ import { getProducts, plainText } from '@/lib/storeApi';
 import { StatePanel } from '@/components/PageParts';
 import ProductCard from '@/components/ProductCard';
 export default function Drops() {
- const content=useContent(),settings=content?.settings;
+ const content=useContent(),settings=useContext(SiteSettings);
  const exhibitions=portfolioProjects(content);
  const [params,setParams]=useSearchParams();
  const [filtersOpen,setFiltersOpen]=useState(true);

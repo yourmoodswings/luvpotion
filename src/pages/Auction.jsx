@@ -1,3 +1,4 @@
+import {Lots} from './Publisher'
 import {useEffect,useRef,useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import {getAuctionLots,placeLocalBid,money} from '@/lib/storeApi';
@@ -10,7 +11,7 @@ import {sharedRequired} from '../lib/sharedApi';
 export default function Auction(){
 
  if(sharedRequired)return <BiddingRoom/>
- return <section className="pocket auction-preview"><small>AUCTIONS / PREVIEW</small><Notes section="auctions"/><h1>The collector’s room</h1><p>Bidding is closed. Explore the work and meet the artists before the next sale.</p><Link className="pocket-show" to="/exhibitions/metavase"><div><small>EXHIBITION</small><h2>IKA</h2><b>Visit the exhibition ↗</b></div><img src="/pocket-ika.webp" alt="Blue painted vase"/></Link><Link className="pocket-row" to="/drops">Shop available work ↗</Link><Link className="pocket-row" to="/artists">Meet the artists ↗</Link></section>
+ return <section className="pocket auction-preview"><small>AUCTIONS / PREVIEW</small><Notes section="auctions"/><h1>The collector’s room</h1><p>Bidding is closed. Explore the work and meet the artists before the next sale.</p><Lots/><Link className="pocket-show" to="/exhibitions/metavase"><div><small>EXHIBITION</small><h2>IKA</h2><b>Visit the exhibition ↗</b></div><img src="/pocket-ika.webp" alt="Blue painted vase"/></Link><Link className="pocket-row" to="/drops">Shop available work ↗</Link><Link className="pocket-row" to="/artists">Meet the artists ↗</Link></section>
 }
 function BiddingRoom(){
  const [params,setParams]=useSearchParams(),[lots,setLots]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[message,setMessage]=useState(''),[now,setNow]=useState(Date.now()),[amount,setAmount]=useState(''),[name,setName]=useState(''),[session,setSession]=useState(null),[register,setRegister]=useState(false),[busy,setBusy]=useState(false),[accepted,setAccepted]=useState(false),[confirmation,setConfirmation]=useState(false),[filter,setFilter]=useState('All lots');

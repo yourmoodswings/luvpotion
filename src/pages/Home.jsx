@@ -1,3 +1,5 @@
+import {useContext} from 'react'
+import {SiteSettings} from './Publisher'
 import {useContent} from '@/contexts/ContentContext';
 import IkaWordmark from '@/components/IkaWordmark';
 import {brandText} from '@/lib/brandText';
@@ -11,10 +13,10 @@ const lenses=[
 {name:'The memory',image:'paint-detail.webp',title:'Look closer. You might remember.',text:'Ali and Simbi return, painted into the surface of IKA.'},
 {name:'The maker',image:'aje.webp',title:'A filmmaker, thinking in matter.',text:'Meet Anietie James Ekiko. A practice across film, painting and sculpture.'}];
 export default function Home(){
-const content=useContent()
+const content=useContent(),config=useContext(SiteSettings)
 const targets={gallery:['/exhibitions','Explore the gallery'],exhibition:['/exhibitions/metavase','Enter the exhibition'],story:['/ika','Discover the story'],artists:['/artists','Meet the artists'],shop:['/drops','Visit the shop'],auctions:['/auctions','Explore auctions']}
 const [url,action]=targets[content?.controls?.values.destination]||targets.exhibition
-const [active,setActive]=useState(0),reduced=useReducedMotion(),lens=lenses[active];
+const [active,setActive]=useState(0),reduced=useReducedMotion(),lens=active?lenses[active]:{...lenses[0],title:config.homepageTitle||lenses[0].title,text:config.homepageText||lenses[0].text};
 return <div className="potion-home">
 <section className="studio-sweep">
  <div className="sweep-copy"><span>Independent art &amp; culture</span>
