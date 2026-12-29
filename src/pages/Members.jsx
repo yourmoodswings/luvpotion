@@ -98,8 +98,23 @@ function ExhibitionEditor({id}){
  {id&&<button type="button" onClick={async()=>{if(confirm('Delete this exhibition and its artworks?'))try{await api('shows','DELETE',{id});go('/studio')}catch(e){fail(e.message)}}}>Delete exhibition</button>}</div>
  </Form></>
 }
+function GoogleButton({artist,story}){
+ const [enabled,enable]=useState(false),[error,fail]=useState('')
+ useEffect(()=>{
+  let active=true
+  import('../lib/cloud').then(async({db})=>{
+   const r=await fetch(db.supabaseUrl+'/auth/v1/settings',{headers:{apikey:db.supabaseKey}})
+   if(r.ok&&active)enable((await r.json()).external?.google===true)
+  }).catch(()=>{})
+  return ()=>{active=false}
+ },[])
+ if(!enabled)return null
+ return <><button className="ms-google" type="button" onClick={async()=>{
+  try{await (await import('../lib/cloud')).googleLogin(artist,story)}catch{fail('Could not open Google sign-in. Try again.')}
+ }}>Continue with Google</button>{error&&<p role="alert">{error}</p>}<p>or use your username</p></>
+}
 function Screen({page}){
- const {id}=useParams(),go=useNavigate(),location=useLocation(),params=new URLSearchParams(location.search)
+ const {id}=useParams(),location=useLocation(),params=new URLSearchParams(location.search)
  const user=useData('me'),gallery=useData(['artists','artist'].includes(page)?'gallery':null),show=useData(page==='show'?'show/'+id:null)
  const me=user?.me
  if(page==='artists'||page==='artist'){
@@ -120,12 +135,14 @@ function Screen({page}){
  if(!user||user.error)return <p role="status">{user?.error||'Opening account…'}</p>
  const artist=params.has('artist')||page==='studio'||page==='edit',join=page==='join',suffix=artist?'?artist=1':location.search
  if(!me)return <div className="ms-auth"><div><small>{artist?'Artist studio':'LUVPOTION / Membership'}</small><h1>{join?artist?'Join as an artist':'Create account':'Sign in'}</h1>
- {join&&!sharedRequired&&<p>Registration is currently limited to the LUVPOTION team while we set up confirmation emails. You can still explore exhibitions and save stories on this device.</p>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
+ {!sharedRequired&&<GoogleButton artist={artist} story={params.get('story')}/>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
  const target=params.get('story')
  if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});window.location.replace('/roots/'+target+'/');return}
  window.location.replace(artist?'/studio':page==='shelf'?'/account/shelf':'/account')
  }}>
- {join&&field('Display name','name')}{field('Email','email','',254,true,'email')}{field('Password · at least 12 characters','password','',256,true,'password')}
+ {join&&field('Display name','name')}{sharedRequired?field('Email','email','',254,true,'email'):<label>Username<input name="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9_]{2,29}" title="3–30 letters, numbers and underscores. Begin with a letter or number." autoCapitalize="none" autoComplete="username" spellCheck={false}/></label>}
+ <label>Password · at least 12 characters<input type="password" name="password" required minLength={12} maxLength={sharedRequired?256:72} autoComplete={join?'new-password':'current-password'}/></label>
+ {join&&!sharedRequired&&<p>Keep your username and password safe. Username accounts have no email recovery. Google sign-in creates a separate account.</p>}
  <div className="ms-row"><button>{join?'Create account':'Sign in'}</button><Link to={(join?'/account':'/join')+suffix}>{join?'Already a member? Sign in':'Create account'}</Link></div>
  </Form>{!artist&&<Link to="/join?artist=1">Join as an artist →</Link>}</div><img alt="Detail of IKA" src="/assets/ika/paint-detail.webp"/></div>
  if(page==='shelf')return <Library/>
@@ -137,7 +154,7 @@ function Screen({page}){
  }}>{field('Display name','name',me.name)}{field('City or region','city',me.city,90,false)}{story('Biography · required for artists','bio',me.bio,800,artist)}
  <label><input type="checkbox" name="artist" defaultChecked={artist||!!me.artist}/> List my name, city and biography in Artists</label>
  <p>Removing your public profile returns your exhibitions to drafts.</p><button>{artist?'Save and open studio':'Save profile'}</button></Form></>
- return <><small>My account</small>{me.admin&&<Link to="/admin">Publishing desk ↗</Link>}<h1>{me.name}</h1><div className="ms-row"><Link to="/account/profile">Edit profile</Link><button onClick={async()=>{await api('logout','POST',{});window.location.assign('/account')}}>Sign out</button></div>
+ return <><small>My account</small><h1>{me.name}</h1><div className="ms-row">{me.admin&&<Link to="/admin">Admin dashboard ↗</Link>}<Link to="/account/profile">Edit profile</Link><button onClick={async()=>{await api('logout','POST',{});window.location.assign('/account')}}>Sign out</button></div>
  <div className="ms-grid">{[['/account/shelf','My shelf','Saved ROOTS stories'],['/studio',me.artist?'My studio':'Become an artist','Manage your portfolio and exhibitions'],['/account/orders','Orders','Order links on this device']].map(([to,title,note])=><article key={to}><h2><Link to={to}>{title} ↗</Link></h2><p>{note}</p></article>)}</div></>
 }
 export default function Members({page}){return <section className="members"><Screen page={page}/></section>}
