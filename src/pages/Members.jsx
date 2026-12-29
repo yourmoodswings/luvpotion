@@ -1,3 +1,4 @@
+import Dashboard from './Dashboard'
 import {useEffect,useState} from 'react'
 import {Link,useNavigate,useParams,useLocation} from 'react-router-dom'
 import {sharedRequired} from '../lib/sharedApi'
@@ -116,6 +117,7 @@ function GoogleButton({artist,story}){
 function Screen({page}){
  const {id}=useParams(),location=useLocation(),params=new URLSearchParams(location.search)
  const user=useData('me'),gallery=useData(['artists','artist'].includes(page)?'gallery':null),show=useData(page==='show'?'show/'+id:null)
+ const library=useData(user?.me&&['account','studio'].includes(page)?'library':null)
  const me=user?.me
  if(page==='artists'||page==='artist'){
  if(gallery?.error)return <p role="alert">{gallery.error}</p>
@@ -147,14 +149,12 @@ function Screen({page}){
  </Form>{!artist&&<Link to="/join?artist=1">Join as an artist →</Link>}</div><img alt="Detail of IKA" src="/assets/ika/paint-detail.webp"/></div>
  if(page==='shelf')return <Library/>
  if(page==='edit'&&me.artist)return <ExhibitionEditor id={id}/>
- if(page==='studio'&&me.artist)return <><small>Artist studio</small><h1>{me.name}</h1><div className="ms-row"><Link className="ms-btn" to="/studio/show">New exhibition +</Link><Link to={'/artists/profile/'+me.id}>View portfolio</Link><Link to="/account/profile">Edit profile</Link></div>
- <Shows rows={user.shows} edit/>{!user.shows.length&&<p>Start with a title, an artist statement and the first piece you want visitors to see.</p>}</>
+ if(page==='studio'&&me.artist)return <Dashboard studio user={user} library={library} api={api}/>
  if(page==='profile'||artist||join)return <><small>Profile settings</small><h1>{artist?'Set up your artist profile':'Edit profile'}</h1><Form submit={async d=>{
  await api('profile','PUT',{...d,artist:!!d.artist});window.location.assign(d.artist?'/studio':'/account')
  }}>{field('Display name','name',me.name)}{field('City or region','city',me.city,90,false)}{story('Biography · required for artists','bio',me.bio,800,artist)}
  <label><input type="checkbox" name="artist" defaultChecked={artist||!!me.artist}/> List my name, city and biography in Artists</label>
  <p>Removing your public profile returns your exhibitions to drafts.</p><button>{artist?'Save and open studio':'Save profile'}</button></Form></>
- return <><small>My account</small><h1>{me.name}</h1><div className="ms-row">{me.admin&&<Link to="/admin">Admin dashboard ↗</Link>}<Link to="/account/profile">Edit profile</Link><button onClick={async()=>{await api('logout','POST',{});window.location.assign('/account')}}>Sign out</button></div>
- <div className="ms-grid">{[['/account/shelf','My shelf','Saved ROOTS stories'],['/studio',me.artist?'My studio':'Become an artist','Manage your portfolio and exhibitions'],['/account/orders','Orders','Order links on this device']].map(([to,title,note])=><article key={to}><h2><Link to={to}>{title} ↗</Link></h2><p>{note}</p></article>)}</div></>
+ return <Dashboard user={user} library={library} api={api}/>
 }
 export default function Members({page}){return <section className="members"><Screen page={page}/></section>}

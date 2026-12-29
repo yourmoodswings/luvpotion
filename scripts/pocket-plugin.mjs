@@ -1,3 +1,4 @@
+import {resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 export function pocketWorker(){
@@ -24,7 +25,7 @@ const compactIndex={
   if(id!=='\0virtual:pocket-index')return
   const read=(name)=>{
    const path='src/roots/'+name+'.json'
-   this.addWatchFile(path)
+   this.addWatchFile(resolve(path))
    return JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
   }
   const editorial=read('editorial')
