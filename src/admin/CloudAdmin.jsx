@@ -1,3 +1,4 @@
+import {checkDesk} from '../lib/checkDesk.mjs'
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {db,result,review} from '../lib/cloud'
@@ -11,17 +12,33 @@ export default function CloudAdmin(){
   try{await action()}catch(e){fail(e.message)}finally{pending(false)}
  }
  async function refresh(){set(await result(db.from('catalog').select().order('title')))}
- useEffect(()=>{run(async()=>{
-  const {session}=await result(db.auth.getSession())
-  if(!session||session.user.app_metadata?.lp_role!=='admin')return permit(false)
-  permit(true);await refresh()
- })},[])
+ const [attempt,retry]=useState(0)
+ useEffect(()=>{
+  let active=true
+  permit(null);set([]);select({});fail('')
+  const {data:{subscription}}=db.auth.onAuthStateChange(event=>{
+   if(event==='SIGNED_OUT'){
+    active=false;permit({status:'signedOut'});set([]);select({})
+   }
+  })
+  checkDesk(db.auth).then(async state=>{
+   if(!active)return
+   permit(state)
+   if(state.status==='admin'){
+    const entries=await result(db.from('catalog').select().order('title'))
+    if(active)set(entries)
+   }
+  }).catch(e=>{if(active){permit({status:'error'});fail(e.message)}})
+  return ()=>{active=false;subscription.unsubscribe()}
+ },[attempt])
  return <main className="lp-world"><section className="members">
  <Link to="/app">← LUVPOTION</Link><h1>Publishing desk</h1>
  {error&&<p role="alert">{error}</p>}
- {access===false&&<p>Administrator access required. <Link to="/account">Open account ↗</Link></p>}
- {access===null&&busy&&<p>Checking permissions…</p>}
- {access&&<><h2>Collection notes and ROOTS articles</h2>
+ {!access&&<p role="status">Checking permissions…</p>}
+ {['signedOut','expired'].includes(access?.status)&&<p>{access.status==='expired'?'Your session expired.':'You’re signed out.'} <Link to="/account?next=admin">Sign in to the publishing desk ↗</Link></p>}
+ {access?.status==='member'&&<p>Signed in as <strong>{access.name}</strong>. This account does not have publishing access. <Link to="/account">Open account ↗</Link></p>}
+ {['error','member'].includes(access?.status)&&<button type="button" onClick={()=>retry(n=>n+1)}>Check access again</button>}
+ {access?.status==='admin'&&<><small>Signed in as {access.name}</small><h2>Collection notes and ROOTS articles</h2>
  <form key={edit.id||'new'} onSubmit={e=>{
   e.preventDefault()
   const data=Object.fromEntries(new FormData(e.currentTarget))

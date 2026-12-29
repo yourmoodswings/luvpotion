@@ -138,7 +138,7 @@ function Screen({page}){
  {!sharedRequired&&<GoogleButton artist={artist} story={params.get('story')}/>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
  const target=params.get('story')
  if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});window.location.replace('/roots/'+target+'/');return}
- window.location.replace(artist?'/studio':page==='shelf'?'/account/shelf':'/account')
+ window.location.replace(params.get('next')==='admin'?'/admin':artist?'/studio':page==='shelf'?'/account/shelf':'/account')
  }}>
  {join&&field('Display name','name')}{sharedRequired?field('Email','email','',254,true,'email'):<label>Username<input name="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9_]{2,29}" title="3–30 letters, numbers and underscores. Begin with a letter or number." autoCapitalize="none" autoComplete="username" spellCheck={false}/></label>}
  <label>Password · at least 12 characters<input type="password" name="password" required minLength={12} maxLength={sharedRequired?256:72} autoComplete={join?'new-password':'current-password'}/></label>
