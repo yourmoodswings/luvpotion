@@ -67,7 +67,7 @@ function Editor({kind,row,initial,finish,close,dirty}){
    if(mode==='publish'){
     if(!doc.text)throw Error('Write a description or story before publishing.')
     if(kind==='roots'&&!row?.original&&['hook','why','young','source','kind'].some(k=>!doc[k]?.trim()))throw Error('Add a topic, hook, significance, young readers version and source.')
-    if(kind==='shop'&&(!Number.isSafeInteger(Number(doc.stock))||Number(doc.stock)<0||!(Number(doc.price)>=0)))throw Error('Enter stock as a whole number and a non-negative price. Use zero for a preview.')
+    if(kind==='shop'&&(!Number.isSafeInteger(Number(doc.stock))||Number(doc.stock)<0||!/^[0-9]{1,10}([.][0-9]{1,2})?$/.test(String(doc.price))))throw Error('Enter stock as a whole number and a non-negative price. Use zero for a preview.')
     if(kind==='auctions'&&(!(Number(doc.price)>0)||!doc.start||!doc.end||doc.end<=doc.start))throw Error('Enter a positive opening price and a valid sale window.')
    }
    if(mode!=='draft'&&!confirm(mode==='publish'?'Publish “'+doc.title+'” now?':'Unpublish this item and keep it as a draft?'))return
@@ -111,7 +111,7 @@ export default function Manage({kind,dirty,refresh,create=false}){
  if(edit)return <Editor {...edit} kind={kind} dirty={dirty} close={close} finish={m=>{open(null);say(m);load();refresh()}}/>
  return <section className="hub-panel"><div className="hub-actions"><h2>{kind==='roots'?'ROOTS':kind==='shop'?'Inventory':kind==='exhibitions'?'Curated exhibitions':'Auction lots'}</h2><button onClick={()=>begin(null)}>+ New {names[kind]}</button></div>
  {kind==='auctions'&&<p>Publish sale previews and schedules. Online bidding is closed.</p>}
- {kind==='shop'&&<p>Set price to zero for a preview. Orders on this site are unpaid and local to each device.</p>}
+ {kind==='shop'&&<p>Set price to zero for a preview. Signed-in customers can send unpaid order requests. Stock is not reserved.</p>}
  {msg&&<p role="status">{msg}</p>}{error&&<p role="alert">{error} <button onClick={()=>load()}>Retry</button></p>}
  <div className="hub-tools"><input aria-label="Search" placeholder="Search by title or slug" value={q} onChange={e=>search(e.target.value)}/>{['All','Published','Drafts'].map(t=><button key={t} aria-pressed={t===status} onClick={()=>filter(t)}>{t}</button>)}</div>
  {!rows&&!error&&<p>Loading…</p>}{visible?.length===0&&<p>No matching entries.</p>}

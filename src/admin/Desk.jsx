@@ -1,3 +1,5 @@
+import Insights from './Insights'
+import {Requests} from '../pages/Requests'
 import Settings from './Settings'
 import {useEffect,useRef,useState} from 'react'
 import {Link} from 'react-router-dom'
@@ -28,7 +30,7 @@ export default function Desk({name,review,run}){
  return <>
  <Banner admin label={'Publishing desk / '+name} title="Publishing desk"><button onClick={()=>go('ROOTS',true)}>+ New story</button><Link to="/account">My account ↗</Link><Link to="/studio">Artist studio ↗</Link></Banner>
  <Stats items={[[ 'ROOTS stories',rows?.filter(r=>r.kind==='roots').length,()=>go('ROOTS')],['Drafts',drafts?.length,()=>go('Overview')],['For review',waiting?.length,()=>go('Reviews')]]}/>
- <nav className="hub-tools">{['Overview',...Object.keys(types),'Reviews','Users & artists','Settings'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>go(t)}>{t}</button>)}</nav>
+ <nav className="hub-tools">{['Overview',...Object.keys(types),'Reviews','Orders','Insights','Users & artists','Settings'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>go(t)}>{t}</button>)}</nav>
  {error&&<p role="alert">{error} <button onClick={load}>Retry</button></p>}
  {tab==='Overview'&&<div className="hub-cols"><div>
  <section className="hub-panel"><small>Workspace</small><h2>Manage collections</h2>
@@ -39,6 +41,7 @@ export default function Desk({name,review,run}){
  <button onClick={()=>go('Reviews')}>Review exhibitions →</button></section>
  <section className="hub-panel"><small>People</small><h2>Directory</h2><button onClick={()=>go('Users & artists')}>Manage profiles →</button></section></aside></div>}
  {types[tab]&&<Manage key={serial} kind={types[tab]} create={create} dirty={dirty} refresh={load}/>}
+ {tab==='Insights'&&<Insights/>}{tab==='Orders'&&<Requests staff/>}
  {tab==='Settings'&&<Settings dirty={dirty}/>}
  {tab==='Users & artists'&&<People key={serial} dirty={dirty}/>}
  {tab==='Reviews'&&shows&&<div className="hub-panel"><Reviews key={serial} api={review} run={run} initial={shows} onChange={queue}/></div>}

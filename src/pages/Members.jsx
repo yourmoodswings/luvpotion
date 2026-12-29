@@ -140,13 +140,14 @@ function Screen({page}){
  {!sharedRequired&&<GoogleButton artist={artist} story={params.get('story')}/>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
  const target=params.get('story')
  if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});window.location.replace('/roots/'+target+'/');return}
- window.location.replace(params.get('next')==='admin'?'/admin':artist?'/studio':page==='shelf'?'/account/shelf':'/account')
+ window.location.replace(params.get('next')==='admin'?'/admin':params.get('next')==='checkout'?'/checkout':params.get('next')==='order-desk'?'/account/order-desk':params.get('next')==='requests'?'/account/requests':artist?'/studio':page==='shelf'?'/account/shelf':'/account')
  }}>
  {join&&field('Display name','name')}{sharedRequired?field('Email','email','',254,true,'email'):<label>Username<input name="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9_]{2,29}" title="3–30 letters, numbers and underscores. Begin with a letter or number." autoCapitalize="none" autoComplete="username" spellCheck={false}/></label>}
  <label>Password · at least 12 characters<input type="password" name="password" required minLength={12} maxLength={sharedRequired?256:72} autoComplete={join?'new-password':'current-password'}/></label>
  {join&&!sharedRequired&&<p>Keep your username and password safe. Username accounts have no email recovery. Google sign-in creates a separate account.</p>}
  <div className="ms-row"><button>{join?'Create account':'Sign in'}</button><Link to={(join?'/account':'/join')+suffix}>{join?'Already a member? Sign in':'Create account'}</Link></div>
  </Form>{!artist&&<Link to="/join?artist=1">Join as an artist →</Link>}</div><img alt="Detail of IKA" src="/assets/ika/paint-detail.webp"/></div>
+ if(me.paused&&['edit','profile','studio'].includes(page))return <p>Editing and new order requests are paused for this account. <Link to="/account">My account →</Link></p>
  if(page==='shelf')return <Library/>
  if(page==='edit'&&me.artist)return <ExhibitionEditor id={id}/>
  if(page==='studio'&&me.artist)return <Dashboard studio user={user} library={library} api={api}/>

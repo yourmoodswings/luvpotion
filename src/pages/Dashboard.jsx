@@ -1,3 +1,4 @@
+import {sharedRequired} from '../lib/sharedApi'
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
 import './dashboard.css'
@@ -46,10 +47,12 @@ export default function Dashboard({user,library,api,studio=false}){
  return <div className="hub">
  <Banner label={studio?'Artist studio':me.artist?'Artist account':'Member account'} title={me.name}>
  <Link to="/account/profile">Edit profile</Link>
+ {me.orderStaff&&<Link to="/account/order-desk">Order desk ↗</Link>}
  {me.admin&&<Link to="/admin">Publishing desk ↗</Link>}
  {studio?<Link to="/account">My account</Link>:<button onClick={async()=>{try{await api('logout','POST',{});window.location.assign('/account')}catch(e){fail(e.message)}}}>Sign out</button>}
  </Banner>
  <Stats items={[[ 'Saved stories',saved?.length,'/account/shelf'],['Exhibitions',shows.length,'/studio'],['On view',shows.filter(s=>s.status==='published').length,me.artist?'/artists/profile/'+me.id:'/exhibitions']]}/>
+ {me.paused&&<p role="status">Profile changes, publishing and new requests are paused.</p>}
  {error&&<p role="alert">{error}</p>}
  <div className="hub-cols"><div>
  <section className="hub-panel"><small>{me.artist?'My exhibitions':'Artist studio'}</small>
@@ -63,6 +66,6 @@ export default function Dashboard({user,library,api,studio=false}){
  {library?.error?<p role="alert">{library.error}</p>:!library?<p>Opening library…</p>:<Reading stories={library.stories} saved={saved} toggle={toggle}/>}</section>
  </div><aside>
  <section className="hub-panel"><small>Profile · {me.artist?'Public':'Member'}</small><h2>{me.city||me.name}</h2><p>{me.bio||'Add a biography and your city in profile settings.'}</p><Link to="/account/profile">Profile settings →</Link></section>
- <nav className="hub-panel"><small>Explore</small>{[['/account/orders','Orders on this device'],['/drops','Shop'],['/auctions','Auctions'],['/exhibitions','Exhibitions'],['/artists','Artists'],['/roots','ROOTS library']].map(([url,t])=><Link className="hub-item" to={url} key={url}>{t} ↗</Link>)}</nav>
+ <nav className="hub-panel"><small>Explore</small>{[sharedRequired?['/account/orders','Orders']:['/account/requests','My order requests'],['/drops','Shop'],['/auctions','Auctions'],['/exhibitions','Exhibitions'],['/artists','Artists'],['/roots','ROOTS library']].map(([url,t])=><Link className="hub-item" to={url} key={url}>{t} ↗</Link>)}</nav>
  </aside></div></div>
 }

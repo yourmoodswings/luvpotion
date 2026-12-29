@@ -25,7 +25,8 @@ const Drops=lazy(()=>import('./pages/Drops'));
 const Exhibitions=lazy(()=>import('./pages/Exhibitions'));
 const Product=lazy(()=>import('./pages/Product'));
 const Cart=lazy(()=>import('./pages/Cart'));
-const CheckoutRedirect=lazy(()=>import('./pages/CheckoutRedirect'));
+const CheckoutRedirect=lazy(()=>sharedRequired?import('./pages/CheckoutRedirect'):import('./pages/RequestCheckout'));
+const RequestPage=lazy(()=>import('./pages/Requests'));
 const Account=lazy(()=>import('./pages/Account'));
 const OrderDetails=lazy(()=>import('./pages/OrderDetails'));
 import { StatePanel } from '@/components/PageParts';
@@ -41,6 +42,7 @@ function PublicApp() { return <SiteLayout><Suspense fallback={<p role="status" s
  {<>
  <Route path="/account/profile" element={<Members page="profile"/>}/>
  <Route path="/account/shelf" element={<Members page="shelf"/>}/>
+ {!sharedRequired&&<><Route path="/account/requests" element={<RequestPage/>}/><Route path="/account/order-desk" element={<RequestPage staff/>}/></>}
  <Route path="/account/orders" element={<Account/>}/>
  <Route path="/join" element={<Members page="join"/>}/>
  <Route path="/studio" element={<Members page="studio"/>}/>

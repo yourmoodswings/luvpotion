@@ -93,7 +93,8 @@ export async function cloud(path,method='GET',d={}){
   }
   const profile=await result(db.from('profiles').select().eq('id',user.id).maybeSingle())
   const me=profile||{id:user.id,name:String(user.user_metadata?.name||'Member').slice(0,80),artist:false,city:'',bio:''}
-  return {me:{...me,admin:user.app_metadata?.lp_role==='admin'},shows:profile?await result(shows().select('id,title,status,updated').eq('owner',user.id).order('updated',{ascending:false})):[]}
+  const access=await result(db.from('lp_access').select('orders,paused').eq('member',user.id).maybeSingle())
+  return {me:{...me,paused:!!access?.paused,orderStaff:!!access?.orders,admin:user.app_metadata?.lp_role==='admin'},shows:profile?await result(shows().select('id,title,status,updated').eq('owner',user.id).order('updated',{ascending:false})):[]}
  }
  if(!user)throw Error('Please sign in again.')
  if(path==='profile')return result(db.from('profiles').upsert({id:user.id,name:d.name,bio:d.bio,city:d.city,artist:d.artist}))

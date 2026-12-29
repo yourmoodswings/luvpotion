@@ -1,0 +1,8 @@
+.hub .rq-card{margin:12px 0;border:1px solid #d9d1c6;border-radius:14px;background:#fffdf9}
+.rq-card summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto 16px;gap:16px;align-items:center;cursor:pointer;padding:18px}
+.rq-card summary:after{content:'+';font-size:22px}
+.rq-card[open] summary:after{content:'−'}
+.rq-card summary strong{display:block}
+.rq-card summary span{background:#f7c9dc;border-radius:60px;padding:6px 14px;font-size:14px}
+.rq-card .rq-body{padding:0 18px 18px;border-top:1px solid #ded7cd}
+@media(max-width:640px){.rq-card summary{grid-template-columns:1fr auto;gap:8px}.rq-card summary span{padding:6px 10px}.rq-card summary:after{text-align:right}}
