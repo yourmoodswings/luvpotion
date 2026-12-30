@@ -60,7 +60,7 @@ function Main(){
     if(!active)return
     if(latest.current!==null&&items[0]?.stamp>latest.current){
  const first=items[0]
- Alert.alert('LUVPOTION',first.event==='post'?'A new ROOTS story is ready.':'Someone reacted to your ROOTS story.',[{text:'Later'},{text:'Open',onPress:()=>go('Alerts',first.piece)}])
+ Alert.alert('LUVPOTION',first.event==='post'?'A new ROOTS story is ready.':first.event==='reply'?'Someone replied to your comment.':first.event==='comment'?'A reader commented on your story.':'Someone reacted to your ROOTS story.',[{text:'Later'},{text:'Open',onPress:()=>go('Alerts',first.piece)}])
  }
  latest.current=items[0]?.stamp||''
  notify(items)
@@ -95,7 +95,7 @@ function Main(){
  <Button onPress={()=>go(story?tab:'You')}>{story?'← Back':'My shelf'}</Button></View>
  <ScrollView ref={list} automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={s.pad} refreshControl={<RefreshControl refreshing={busy} onRefresh={refresh}/>}>
  {!!error&&<Text style={s.copy}>{error}</Text>}
- {story?current?<Reader key={story+version} story={current} user={user} login={login} saved={saved.includes(story)} toggle={save}/>:<Text>{busy?'Opening story…':'This story is unavailable.'}</Text>:
+ {story?current?<Reader key={story} story={current} user={user} login={login} saved={saved.includes(story)} toggle={save}/>:<Text>{busy?'Opening story…':'This story is unavailable.'}</Text>:
  tab==='ROOTS'?<>
  <Text style={s.h}>ROOTS</Text><TextInput value={query} onChangeText={search} style={s.input} placeholderTextColor="#726c61" clearButtonMode="while-editing" placeholder="Search people, places and stories"/>
  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:7}}>{['All',...new Set(feed.map(x=>x.kind).filter(Boolean))].map(t=><Button active={topic===t} key={t} onPress={()=>filter(t)}>{t}</Button>)}</ScrollView>
@@ -105,7 +105,7 @@ function Main(){
  {uid?canPush?<Button onPress={pushToggle}>{push?'Turn off push alerts':'Enable push alerts'}</Button>:<Text style={s.copy}>In-app alerts are on. Leave LUVPOTION open to see updates.</Text>:<Button onPress={login}>Sign in for personal alerts</Button>}
  {unread>0&&<Button onPress={async()=>{await Secure.setItemAsync('read-'+scope,news[0].stamp);seenAt(news[0].stamp)}}>Mark all as read</Button>}
  {!busy&&!news.length&&<Text style={s.copy}>You’re caught up. Browse ROOTS while you wait for the next story.</Text>}
- {news.map(n=><Pressable key={n.event+n.piece} style={s.line} onPress={()=>openStory(n.piece)}><Label>{n.stamp>seen?'● ':''}{n.event==='post'?'New story':n.total+' reader reaction'+(n.total===1?'':'s')}</Label><Text style={s.sub}>{feed.find(a=>a.id===n.piece)?.title||n.piece}</Text><Text>{new Date(n.stamp).toLocaleString()}</Text></Pressable>)}
+ {news.map(n=><Pressable key={n.event+n.piece} style={s.line} onPress={()=>openStory(n.piece)}><Label>{n.stamp>seen?'● ':''}{n.event==='post'?'New story':n.event==='reply'&&n.total!==1?n.total+' replies':n.total+({reply:' reply',comment:' comment',engagement:' reader reaction'}[n.event]||' update')+(n.total===1?'':'s')}</Label><Text style={s.sub}>{feed.find(a=>a.id===n.piece)?.title||n.piece}</Text><Text>{new Date(n.stamp).toLocaleString()}</Text></Pressable>)}
  </>:tab==='You'?uid?<>
  <Label>My account</Label><Text style={s.h}>Your shelf</Text>
  <View style={s.row}><Button onPress={()=>open('/studio')}>Artist studio ↗</Button><Button onPress={()=>open('/account/requests')}>Requests ↗</Button></View>

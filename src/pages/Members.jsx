@@ -145,7 +145,7 @@ function GoogleButton({artist,story}){
  },[])
  if(!enabled)return null
  return <><button className="ms-google" type="button" onClick={async()=>{
-  try{await (await import('../lib/cloud')).googleLogin(artist,story)}catch{fail('Could not open Google sign-in. Try again.')}
+  try{await (await import('../lib/cloud')).googleLogin(artist,story,new URLSearchParams(window.location.search).get('react'))}catch{fail('Could not open Google sign-in. Try again.')}
  }}>Continue with Google</button>{error&&<p role="alert">{error}</p>}<a href="/privacy.html">Privacy policy</a><p>or use your username</p></>
 }
 function Screen({page}){
@@ -181,7 +181,7 @@ function Screen({page}){
  <p>{artist?'Set up your public profile, add artwork and preview your exhibition before you publish.':'Save ROOTS stories across devices and follow your requests to the studio.'}</p>
  {!sharedRequired&&<GoogleButton artist={artist} story={params.get('story')}/>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
  const reaction=params.get('react')
- if(reaction&&/^[a-z0-9-]+$/.test(reaction)){window.location.replace('/roots/'+reaction+'/');return}
+ if(reaction&&/^[a-z0-9-]+$/.test(reaction)){window.location.replace('/roots/'+reaction+'/#discussion');return}
  const target=params.get('story')
  if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});window.location.replace('/roots/'+target+'/');return}
  window.location.replace(params.get('next')==='admin'?'/admin':params.get('next')==='checkout'?'/checkout':params.get('next')==='order-desk'?'/account/order-desk':params.get('next')==='requests'?'/account/requests':artist?'/studio':page==='shelf'?'/account/shelf':'/account')

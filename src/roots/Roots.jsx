@@ -1,4 +1,5 @@
 
+import Discussion from './Discussion'
 import Reactions from './Reactions'
 import Podcast,{Player} from './Podcast'
 import {useState} from 'react'
@@ -61,7 +62,7 @@ function Reader({story:s,stories}){
  {s.custom||s.reading&&!s.video&&!['mbube','royal-niger','ankara'].includes(s.id)?null:['school','linkup'].includes(s.id)?<Player story={s}/>:(<div className="rt-audio"><small>{s.video||['mbube','royal-niger','ankara'].includes(s.id)?'Listen · LUVPOTION narration':s.id==='kwali'?'Listen · 19 seconds · LUVPOTION':s.id==='benin'?'Listen · 45 seconds · LUVPOTION':'Listen · Short version · English · synthetic voice'}</small><audio aria-label={'Listen to '+s.title} controls preload="none" src={'/roots/'+s.id+'.mp3'}/></div>)}
  {s.id==='benin'&&<figure className="rt-plaque"><a href="/roots/benin-oba.jpg" target="_blank" rel="noreferrer"><img width="504" height="625" src="/roots/benin-oba.jpg" alt="A brass plaque showing the Ọba on a small horse, with attendants on either side."/></a><figcaption>Brass plaque by Edo court artists, about 1540–1570. The Met, New York · 1978.412.309 · Public domain. This work is separate from the Smithsonian’s 29.</figcaption></figure>}
  <div className="rt-prose">{long&&s.text?<Copy text={s.text}/>:(long?s.body:[s.young]).map((p,i)=><div key={i}>{long&&s.heads?.[i]&&<h2>{s.heads[i]}</h2>}<p>{p}</p></div>)}</div>
- <Reactions key={s.id} id={s.id}/><Notes section="roots" target={s.id}/>
+ <Reactions key={s.id} id={s.id}/><Discussion key={"talk-"+s.id} id={s.id}/><Notes section="roots" target={s.id}/>
  <button className="rt-inline" onClick={e=>{setLong(!long);e.currentTarget.closest('.rt-text').querySelector('.rt-flex').scrollIntoView()}}>{long?'Read the short version':'Read the longer story'} →</button>
 
  <section className="rt-action"><small>Try this</small><p>{s.action}</p></section>

@@ -2,6 +2,7 @@ import React,{useState,useEffect} from 'react'
 import {View,Text,Share,Alert} from 'react-native'
 import {get,db,site} from './data'
 import {Button,Label,Photo,s,open} from './ui'
+import Discussion from './Discussion'
 import feelings from './feelings.json'
 export default function Reader({story:a,user,saved,toggle,login}){
  const [short,set]=useState(false),[state,update]=useState(null),[busy,lock]=useState(false)
@@ -26,6 +27,7 @@ export default function Reader({story:a,user,saved,toggle,login}){
  <Text style={s.sub}>What stayed with you?</Text>
  <View style={s.row}>{feelings.map(([key,emoji,label])=><Button key={key} active={state?.mine===key} disabled={busy||!state} onPress={()=>react(key)}>{emoji} {label} {state?.counts?.[key]||''}</Button>)}</View>
  {state?.error&&<Text>Counts unavailable. Pull down to reconnect.</Text>}
+ <Discussion key={a.id+(user?.id||"guest")} id={a.id} login={login}/>
  {a.context&&<Text style={s.copy}>{a.context}</Text>}
  {a.evidence&&<Text style={s.copy}>{a.evidence}</Text>}
  {a.source&&<Text style={s.copy}>{a.source}</Text>}

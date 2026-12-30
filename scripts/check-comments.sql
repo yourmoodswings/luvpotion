@@ -1,0 +1,30 @@
+begin;
+do $$ declare
+a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); key1 text:='qa-'||a; key2 text:='qa-'||b;
+r jsonb; firstid uuid; secondid uuid;
+begin
+insert into auth.users(id) values(a),(b);
+insert into public.lp_content(kind,slug,owner,live,original) values('roots',key1,a,'{}',false),('roots',key2,b,'{}',false);
+perform set_config('request.jwt.claim.sub',b::text,true);
+r:=public.lp_discuss(key1,'post',null,'Hello');
+firstid:=(r->'items'->0->>'id')::uuid;
+if firstid is null then raise exception 'insert failed';end if;
+perform set_config('request.jwt.claim.sub',a::text,true);
+if not exists(select from public.lp_news() where piece=key1 and event='comment') then raise exception 'comment notification';end if;
+begin perform public.lp_discuss(key1,'edit',firstid,'blocked');raise exception 'wrong author';exception when others then if sqlerrm<>'Cannot edit this comment' then raise;end if;end;
+begin perform public.lp_discuss(key2,'post',firstid,'blocked');raise exception 'cross story';exception when others then if sqlerrm<>'Comment unavailable' then raise;end if;end;
+begin perform public.lp_discuss(key1,'remove',firstid);raise exception 'wrong remover';exception when others then if sqlerrm<>'Cannot remove this comment' then raise;end if;end;
+r:=public.lp_discuss(key1,'post',firstid,'Reply');
+secondid:=(r->'items'->0->>'id')::uuid;
+r:=public.lp_discuss(key1,'edit',secondid,'Edited');
+if r->'items'->0->>'body'<>'Edited' then raise exception 'edit';end if;
+perform set_config('request.jwt.claim.sub',b::text,true);
+if not exists(select from public.lp_news() where piece=key1 and event='reply') then raise exception 'reply notification';end if;
+r:=public.lp_discuss(key1,'remove',firstid);
+if r->>'count'<>'1' or r->'items'->0->>'parent'<>firstid::text or r->'items'->1->>'body' is not null then raise exception 'thread continuity';end if;
+perform set_config('request.jwt.claims','{"app_metadata":{"lp_role":"admin"}}',true);
+r:=public.lp_discuss(key1,'remove',secondid);
+if r->>'count'<>'0' then raise exception 'moderation';end if;
+end $$;
+rollback;
+select 'Passed and rolled back' as result;

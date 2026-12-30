@@ -46,8 +46,8 @@ async function save(user,d){
   return saved
  }catch(e){if(!committed&&uploaded.length)await bucket.remove(uploaded);throw e}
 }
-export async function googleLogin(artist,story){
- sessionStorage.setItem('lp-return',JSON.stringify({artist,story,time:Date.now()}))
+export async function googleLogin(artist,story,reaction){
+ sessionStorage.setItem('lp-return',JSON.stringify({artist,story,reaction,time:Date.now()}))
  await result(db.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://luvpotion.art/account',queryParams:{prompt:'select_account'}}}))
 }
 export async function cloud(path,method='GET',d={}){
@@ -96,7 +96,8 @@ export async function cloud(path,method='GET',d={}){
    sessionStorage.removeItem('lp-return')
    const dest=JSON.parse(next)
    if(user.app_metadata?.provider==='google'&&Date.now()-dest.time<600000){
-    if(dest.story&&/^[a-z0-9-]+$/.test(dest.story)){
+    if(dest.reaction&&/^[a-z0-9-]+$/.test(dest.reaction))location.replace('/roots/'+dest.reaction+'/#discussion')
+    else if(dest.story&&/^[a-z0-9-]+$/.test(dest.story)){
      await cloud('bookmark','POST',{id:dest.story})
      location.replace('/roots/'+dest.story+'/')
     }else if(dest.artist)location.replace('/studio')
