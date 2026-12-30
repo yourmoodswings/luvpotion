@@ -58,8 +58,8 @@ export default function Dashboard({user,library,api,studio=false}){
  {error&&<p role="alert">{error}</p>}
  <div className="hub-cols"><div>
  <section className="hub-panel"><small>{me.artist?'My exhibitions':'Artist studio'}</small>
- <h2>{me.artist?'Your work':'Exhibit with us'}</h2>
- {!me.artist?<p>Add your name, location and a short biography, then build a show with up to ten works.</p>:!shows.length&&<p>Choose a title, upload your first work and save a private draft before you launch.</p>}
+ <h2>{me.artist?'Your exhibitions':'Exhibit with us'}</h2>
+ {!me.artist?<p>Add your name, location and a short biography, then build a show with up to ten works.</p>:!shows.length&&<p>Start with a title and one artwork. Save a private draft, arrange the pieces, then preview the exhibition before publishing.</p>}
  <div className="hub-actions"><Link className="ms-btn" to={me.artist?'/studio/show':'/studio'}>{me.artist?'+ New exhibition':'Create artist profile'}</Link>
  {me.artist&&<Link to={'/artists/profile/'+me.id}>Public portfolio ↗</Link>}</div>
  {shows.length>0&&<div className="hub-tools">{Object.entries({all:'All',draft:'Drafts',submitted:'In review',published:'On view'}).map(([s,label])=><button key={s} aria-pressed={stage===s} onClick={()=>filter(s)}>{label} · {s==='all'?shows.length:shows.filter(x=>x.status===s).length}</button>)}</div>}

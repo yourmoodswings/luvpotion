@@ -62,7 +62,7 @@ function Reader({story:s,stories}){
  <div className="rt-prose">{long&&s.text?<Copy text={s.text}/>:(long?s.body:[s.young]).map((p,i)=><div key={i}>{long&&s.heads?.[i]&&<h2>{s.heads[i]}</h2>}<p>{p}</p></div>)}</div>
  <Notes section="roots" target={s.id}/>
  <button className="rt-inline" onClick={e=>{setLong(!long);e.currentTarget.closest('.rt-text').querySelector('.rt-flex').scrollIntoView()}}>{long?'Read the short version':'Read the longer story'} →</button>
- 
+
  <section className="rt-action"><small>Try this</small><p>{s.action}</p></section>
  <details className="rt-evidence"><summary>Evidence behind this story</summary>
  <p>{s.context}</p>{s.evidence&&<p>{s.evidence}</p>}
@@ -73,18 +73,21 @@ function Reader({story:s,stories}){
  <Family key={s.id} story={s}/><Link className="rt-next" to={'/roots/'+next.id}>{s.id==='school'?'From the same magazine page':'Read next'} · {next.title} →</Link></div></article></>
 }
 function Shelf({stories}){
- const school=stories.find(s=>s.id==='school')
+
  const [params,set]=useSearchParams()
  const q=params.get('q')||'',type=params.get('type')||''
  const matches=stories.filter(s=>(!type||s.kind===type)&&fold([s.title,s.community,s.place,s.kind,s.terms,s.hook,s.description,s.why,s.young,...s.body].join(' ')).includes(fold(q)))
  const change=(key,value)=>{const copy=new URLSearchParams(params);if(value)copy.set(key,value);else copy.delete(key);set(copy,{replace:true})}
- return <>{!q&&!type&&<><Notes section="roots"/>{stories.filter(s=>s.id==="ankara").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/ankara/"><img src="/roots/ankara-horse.webp" alt=""/><small>Nigeria · Côte d’Ivoire</small><strong>{s.title}</strong><span>Read &amp; listen ↗</span></Link>)}{stories.filter(s=>s.id==="royal-niger").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/royal-niger/"><img src="/roots/royal-niger-cover.jpg" alt=""/><small>Nembe · 1895</small><strong>{s.title}</strong><span>Watch, read &amp; listen ↗</span></Link>)}{stories.filter(s=>s.id==="abebe-bikila").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/abebe-bikila/"><img src="/roots/abebe-bikila-cover.jpg" alt=""/><small>Ethiopia · 1960</small><strong>{s.title}</strong><span>Watch, read &amp; listen ↗</span></Link>)}{stories.filter(s=>s.id==="mbube").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/mbube/"><img src="/roots/mbube-cover.jpg" alt=""/><small>South Africa · 1939</small><strong>{s.title}</strong><span>Read &amp; listen ↗</span></Link>)}<Library stories={stories}/></>}<Link className="rp-listen" to="/roots/listen">Listen to Roots · Two podcast episodes ↗</Link><section className="rt-latest"><h2>From the films</h2><div>{['ijele','oloko','ghana-must-go'].map(id=>stories.find(s=>s.id===id)).filter(Boolean).map(s=><Link key={s.id} to={'/roots/'+s.id+'/'}><img src={'/roots/'+s.id+'-cover.jpg'} alt=""/><small>{s.community} · {s.place}</small><strong>{s.title}</strong><span>Watch, read &amp; listen ↗</span></Link>)}</div></section>{stories.filter(s=>s.id==="kwali").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/kwali/"><img src="/roots/kwali-cover.jpg" alt=""/><small>Gbagyi · Kwali, FCT</small><strong>{s.title}</strong><span>Read &amp; listen ↗</span></Link>)}{stories.filter(s=>s.id==="linkup").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/linkup/"><img src="/roots/share/linkup-post.png" alt=""/><small>VON Link-Up · 1979</small><strong>{s.title}</strong><span>Watch &amp; read ↗</span></Link>)}{school&&<div className="rt-hero"><div><small>LUVPOTION / Roots · Then &amp; now</small><h1>Should corporal punishment be <i>abolished?</i></h1>
- <p>Did everyone really accept the cane? In 1979, a Calabar radio producer put the disagreement in print. Decades later, Lagos schools faced a different question. What takes its place?</p>
- <Link to="/roots/school">Read the school story ↗</Link></div><Link aria-label={school.title} to="/roots/school"><Print id="school"/></Link></div>}
- {stories.filter(s=>s.id==="benin").map(s=><Link key={s.id} className="rt-today rt-featured" to="/roots/benin/"><img src="/roots/benin-oba.jpg" alt=""/><small>Benin City · 1897–2022</small><strong>{s.title}</strong><span>Read &amp; listen ↗</span></Link>)}
- <Link className="rt-inside" to="/roots/jazz">On air in 1978 · Who played your favourite part? →</Link>
- <div className="rt-find"><h2>Find a story</h2><input type="search" aria-label="Search stories" placeholder="Try Tiv, Kano, pottery or music" value={q} onChange={e=>change('q',e.target.value)}/></div>
- <div className="rt-flex">{['',...new Set(stories.map(s=>s.kind))].map(t=><button key={t} aria-pressed={type===t} onClick={()=>change('type',t)}>{t||'All stories'}</button>)}</div>
+ const browsing=!q&&!type
+ return <>
+ <header className="library-head"><div><h1>ROOTS</h1><p>African history through art, everyday objects and the people behind them.</p></div>
+ <Link to="/roots/listen/">Listen to the series ↗</Link></header>
+ <div className="rt-find"><input type="search" aria-label="Search stories" placeholder="Try Tiv, Kano, pottery or music" value={q} onChange={e=>change('q',e.target.value)}/></div>
+ <div className="rt-flex" role="group" aria-label="Filter by topic">{['',...new Set(stories.map(s=>s.kind).filter(Boolean))].map(t=><button key={t} aria-pressed={type===t} onClick={()=>change('type',t)}>{t||'All stories'}</button>)}</div>
+ {browsing&&<><Notes section="roots"/>
+ <section className="rt-latest"><h2>From the films</h2><div>{['ankara','oloko','abebe-bikila'].map(id=>stories.find(s=>s.id===id)).filter(Boolean).map(s=><Link key={s.id} to={'/roots/'+s.id+'/'}><img src={'/roots/'+s.id+'-cover.jpg'} alt=""/><small>{s.community} · {s.place}</small><strong>{s.title}</strong><span>Open story ↗</span></Link>)}</div></section>
+ <details className="local-names"><summary>What was your hometown called? <span>Browse the series</span></summary><Library stories={stories}/></details></>}
+ <h2 className="result-total" role="status">{browsing?'The library':'Search results'} · {matches.length}</h2>
  <div className="rt-grid">{matches.map(s=><Link key={s.id} to={'/roots/'+s.id}><Jacket story={s}/><small>{s.community} / {s.place}</small><h3>{s.title} ↗</h3><p>{s.description}</p></Link>)}</div>
  {!matches.length&&<div className="rt-empty">We haven’t covered that combination yet. <button onClick={()=>set({})}>Show all stories</button></div>}
  <div className="rt-note"><small>About this collection</small><p>These English stories are a beginning. A town can hold many histories. We name the sources we used and welcome different tellings at home. The illustrations are interpretations. Local names in the synthetic readings may sound different from the way your family says them.</p></div></>

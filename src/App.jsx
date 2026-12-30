@@ -64,3 +64,5 @@ import './document-identity.css';
 import './brand-platform.css';
 
 import './deeper-experience.css';
+
+import './shop-gallery.css';

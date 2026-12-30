@@ -40,7 +40,8 @@ function Shows({rows=[],edit=false}){
 export function CommunityShows(){
  const g=useData('gallery')
 
- return <section className="members inline"><div className="ms-row"><h2>Artist exhibitions</h2><Link className="ms-btn" to="/studio">Launch an exhibition ↗</Link></div>
+ if(!g?.shows?.length&&!g?.error)return null
+ return <section className="members inline"><h2>From the artist studios</h2>
  {g?.error?<p role="alert">{g.error}</p>:<Shows rows={g?.shows}/>}</section>
 }
 import {DeviceBookmark} from './Shelf'
@@ -153,6 +154,7 @@ function Screen({page}){
  const library=useData(user?.me&&['account','studio'].includes(page)?'library':null)
  const me=user?.me
  const [query,search]=useState('')
+ const featured="anietie james ekiko filmmaker director storyteller visual artist painting sculpture ika metavase".includes(query.trim().toLowerCase())
  const artists=gallery?.artists?.filter(a=>[a.name,a.city,a.bio].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
  if(page==='artists'||page==='artist'){
  if(gallery?.error)return <p role="alert">{gallery.error}</p>
@@ -162,9 +164,9 @@ function Screen({page}){
  return <><Link to="/artists">← Artists</Link><h1>{a.name}</h1><small>{a.city}</small><p>{a.bio}</p><Shows rows={gallery.shows.filter(s=>s.owner===id)}/></>
  }
  return <><div className="ms-row"><h1>Artists</h1><Link className="ms-btn" to={me?'/studio':'/join?artist=1'}>{me?.artist?'My studio':'Create artist profile'} ↗</Link></div>
- <div className="ms-feature"><img src="/assets/ika/aje.webp" alt="Anietie James Ekiko"/><div><small>Featured artist</small><h2>Anietie James Ekiko</h2><p>How does a towel become a sculpture? Step inside the making of IKA.</p><Link to="/artists/the-maker">Visit portfolio →</Link></div></div>
  <label>Find an artist<input type="search" value={query} onChange={e=>search(e.target.value)} placeholder="Name, city or practice"/></label>
- {artists?.length===0&&<p>{query?'No matching artists.':'No additional artists listed yet.'}</p>}
+ {featured&& <div className="ms-feature"><img src="/assets/ika/aje.webp" alt="Anietie James Ekiko"/><div><small>Featured artist</small><h2>Anietie James Ekiko</h2><p>How does a towel become a sculpture? Step inside the making of IKA.</p><Link to="/artists/the-maker">Visit portfolio →</Link></div></div>}
+ {!featured&&artists?.length===0&&<p>No matching artists. <button onClick={()=>search('')}>Show everyone</button></p>}
  <div className="ms-grid">{artists?.map(a=><article key={a.id}>
  {gallery.shows.find(s=>s.owner===a.id&&s.cover)&&<img className="show-cover" alt="" loading="lazy" src={gallery.shows.find(s=>s.owner===a.id&&s.cover).cover}/>} <small>{a.city}</small><h2><Link to={'/artists/profile/'+a.id}>{a.name}</Link></h2><p>{a.bio}</p></article>)}</div></>
  }
@@ -176,13 +178,14 @@ function Screen({page}){
  if(!user||user.error)return <p role="status">{user?.error||'Opening account…'}</p>
  const artist=params.has('artist')||page==='studio'||page==='edit',join=page==='join',suffix=artist?'?artist=1':location.search
  if(!me)return <div className="ms-auth"><div><small>{artist?'Artist studio':'LUVPOTION / Membership'}</small><h1>{join?artist?'Join as an artist':'Create account':'Sign in'}</h1>
+ <p>{artist?'Set up your public profile, add artwork and preview your exhibition before you publish.':'Save ROOTS stories across devices and follow your requests to the studio.'}</p>
  {!sharedRequired&&<GoogleButton artist={artist} story={params.get('story')}/>}<Form submit={async d=>{await api(join?'register':'login','POST',d)
  const target=params.get('story')
  if(target&&/^[a-z0-9-]+$/.test(target)){await api('bookmark','POST',{id:target});window.location.replace('/roots/'+target+'/');return}
  window.location.replace(params.get('next')==='admin'?'/admin':params.get('next')==='checkout'?'/checkout':params.get('next')==='order-desk'?'/account/order-desk':params.get('next')==='requests'?'/account/requests':artist?'/studio':page==='shelf'?'/account/shelf':'/account')
  }}>
  {join&&field('Display name','name')}{sharedRequired?field('Email','email','',254,true,'email'):<label>Username<input name="username" required minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9_]{2,29}" title="3–30 letters, numbers and underscores. Begin with a letter or number." autoCapitalize="none" autoComplete="username" spellCheck={false}/></label>}
- <label>Password · at least 12 characters<input type="password" name="password" required minLength={12} maxLength={sharedRequired?256:72} autoComplete={join?'new-password':'current-password'}/></label>
+ <label>Password{join&&' · at least 12 characters'}<input type="password" name="password" required minLength={12} maxLength={sharedRequired?256:72} autoComplete={join?'new-password':'current-password'}/></label>
  {join&&!sharedRequired&&<p>Keep your username and password safe. Username accounts have no email recovery. Google sign-in creates a separate account.</p>}
  <div className="ms-row"><button>{join?'Create account':'Sign in'}</button><Link to={(join?'/account':'/join')+suffix}>{join?'Already a member? Sign in':'Create account'}</Link></div>
  </Form>{!artist&&<Link to="/join?artist=1">Join as an artist →</Link>}</div><img alt="Detail of IKA" src="/assets/ika/paint-detail.webp"/></div>

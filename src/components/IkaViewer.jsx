@@ -1,7 +1,8 @@
 import {useRef,useState} from 'react';
-import {ikaImages} from '@/data/ika';
+import {ikaImages as photos} from '@/data/ika';
 
-export default function IkaViewer(){
+export default function IkaViewer({shop=false}){
+ const ikaImages=shop?photos.map((im,i)=>i===0?{...im,src:'/assets/ika/front-cutout-v1.png'}:im):photos;
  const [view,setView]=useState(0),[zoom,setZoom]=useState(1);
  const drag=useRef(null);
  const [pan,setPan]=useState({x:0,y:0});

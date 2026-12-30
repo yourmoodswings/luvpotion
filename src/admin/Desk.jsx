@@ -47,8 +47,9 @@ export default function Desk({name,review,run,busy,clearError}){
  {tab==='Overview'&&<div className="hub-cols"><div>
  <section className="hub-panel">
  <div className="hub-actions"><h2>Find an entry</h2><button onClick={load}>Refresh</button></div>
- <input type="search" aria-label="Find content across collections" placeholder="Search by title or URL slug…" value={query} onChange={e=>search(e.target.value)}/>
+ <input type="search" aria-label="Find content across collections" placeholder="Search by title, collection or page address…" value={query} onChange={e=>search(e.target.value)}/>
  <small>{term?(found?.length??0)+' matches':'Recently updated'}</small>
+ {term&&found?.length===0&&<p role="status">No matching entries. <button onClick={()=>search('')}>Clear search</button></p>}
  {found?.slice(0,term?found.length:4).map(r=><div className="hub-item" key={r.kind+r.slug}>
  <div><small>{labels[r.kind]} · {r.working?'Draft':'Published'} · {new Date(r.updated).toLocaleDateString()}</small>
  <strong>{r.working||r.title||r.slug.replaceAll('-',' ')}</strong></div>
