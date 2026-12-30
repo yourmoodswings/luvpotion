@@ -31,3 +31,7 @@
 }
 @media(display-mode:standalone){.lp-world .mobile-app-nav{padding-bottom:max(6px,env(safe-area-inset-bottom))}}
 .lp-world a.pocket-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 5vw;background:#efadca;color:#181816;font:16px Arial,sans-serif;text-decoration:none}.pocket-banner span{white-space:nowrap;font-size:14px}
+.pocket .pocket-search input{width:100%;box-sizing:border-box;background:#fffdf7;color:#211d19;border:1px solid #baafa4;border-radius:14px;font:16px system-ui;padding:15px;margin:4px 0 12px}
+.pocket .pocket-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.pocket .pocket-shortcuts a{background:#25201d;color:#fffaf1;border-radius:10px;padding:15px 1px;font:600 clamp(12px,3.3vw,15px) system-ui;text-align:center}
+.pocket .pocket-shortcuts a:hover{background:#def27b;color:#211d19}

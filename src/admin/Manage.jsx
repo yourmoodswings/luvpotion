@@ -27,7 +27,7 @@ function defaults(kind,row,stories){
  const p=projectDefaults.find(p=>p.slug===row.slug)
  return {title:p.name,text:p.description||p.statement||'',medium:p.medium,artist:'Anietie James Ekiko',cover:'/assets/ika/front.webp'}
 }
-function Editor({kind,row,initial,finish,close,dirty}){
+function Editor({stories,kind,row,initial,finish,close,dirty}){
  const [v,set]=useState(initial),[preview,toggle]=useState(false),[busy,lock]=useState(false),[error,fail]=useState('')
  const ref=useRef()
  const patch=changes=>{dirty.current=true;set(prev=>({...prev,...changes}))}
@@ -45,6 +45,7 @@ function Editor({kind,row,initial,finish,close,dirty}){
  }
  async function image(file){
   if(!file)return
+  lock(true)
   try{
    const bitmap=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,960/Math.max(bitmap.width,bitmap.height))
    canvas.width=bitmap.width*scale;canvas.height=bitmap.height*scale
@@ -52,7 +53,7 @@ function Editor({kind,row,initial,finish,close,dirty}){
    const cover=canvas.toDataURL('image/webp',.78)
    if(cover.length>185000)throw Error('Choose a smaller or simpler image, or use an image URL.')
    patch({cover});fail('')
-  }catch(e){fail(e.message)}
+  }catch(e){fail(e.message)}finally{lock(false)}
  }
  async function submit(mode){
   if(busy)return
@@ -96,10 +97,10 @@ export default function Manage({kind,dirty,refresh,create=false}){
   fail('')
   try{
    const [data,users,base]=await Promise.all([result(db.from('lp_content').select().eq('kind',kind).order('updated',{ascending:false})),result(db.rpc('lp_members')),kind==='roots'?import('../roots/originals.js'):null])
-   members(users);archive(base?.stories||[]);set(data);if(first&&typeof create==="string"){const row=data.find(r=>r.slug===create);if(row){const initial={...defaults(kind,row,base?.stories||[]),...row.draft};for(const k of ['start','end'])if(initial[k])initial[k]=localDate(initial[k]);open({row,initial})}}
+   members(users);archive(base?.stories||[]);set(data);if(first&&create===true)begin(null);if(first&&typeof create==="string"){const row=data.find(r=>r.slug===create);if(row){const initial={...defaults(kind,row,base?.stories||[]),...(row.draft||row.live)};for(const k of ['start','end'])if(initial[k])initial[k]=localDate(initial[k]);open({row,initial})}}
   }catch(e){fail(e.message)}
  }
- useEffect(()=>{load(true);if(create===true)begin(null)},[kind])
+ useEffect(()=>{load(true)},[kind])
  const title=r=>r.draft?.title||r.live?.title||stories.find(s=>s.id===r.slug)?.title||r.slug
  function begin(row){
   const initial={...(row?defaults(kind,row,stories):kind==='auctions'?{stage:'Preview'}:kind==='shop'?{stock:0,price:0}:{}),...(row?.draft||row?.live)}
@@ -108,8 +109,8 @@ export default function Manage({kind,dirty,refresh,create=false}){
  }
  function close(){if(!dirty.current||confirm('Discard unsaved changes?')){dirty.current=false;open(null)}}
  const visible=rows?.filter(r=>(status==='All'||(status==='Drafts'?r.draft:r.live))&&(title(r)+' '+r.slug).toLowerCase().includes(q.toLowerCase()))
- if(edit)return <Editor {...edit} kind={kind} dirty={dirty} close={close} finish={m=>{open(null);say(m);load();refresh()}}/>
- return <section className="hub-panel"><div className="hub-actions"><h2>{kind==='roots'?'ROOTS':kind==='shop'?'Inventory':kind==='exhibitions'?'Curated exhibitions':'Auction lots'}</h2><button onClick={()=>begin(null)}>+ New {names[kind]}</button></div>
+ if(edit)return <Editor stories={stories} {...edit} kind={kind} dirty={dirty} close={close} finish={m=>{open(null);say(m);load();refresh()}}/>
+ return <section className="hub-panel"><div className="hub-actions"><h2>{kind==='roots'?'ROOTS':kind==='shop'?'Inventory':kind==='exhibitions'?'Curated exhibitions':'Auction lots'}</h2><button disabled={!rows} onClick={()=>begin(null)}>+ New {names[kind]}</button></div>
  {kind==='auctions'&&<p>Publish sale previews and schedules. Online bidding is closed.</p>}
  {kind==='shop'&&<p>Set price to zero for a preview. Signed-in customers can send unpaid order requests. Stock is not reserved.</p>}
  {msg&&<p role="status">{msg}</p>}{error&&<p role="alert">{error} <button onClick={()=>load()}>Retry</button></p>}

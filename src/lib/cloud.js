@@ -23,6 +23,7 @@ async function images(works){
 }
 async function save(user,d){
  const old=d.id?(await result(shows().select('works').eq('id',d.id).eq('owner',user.id).single())).works:[]
+ let committed=false
  const uploaded=[],works=[]
  try{
   for(const {image,title,medium,path} of d.works){
@@ -37,11 +38,13 @@ async function save(user,d){
    works.push(item)
   }
   const row={title:d.title,story:d.story,works,status:d.launch?'published':d.submit?'submitted':'draft'}
-  const saved=await result((d.id?shows().update(row).eq('id',d.id).eq('owner',user.id):shows().insert(row)).select('id').single())
+  const saved=await result((d.id?shows().update(row).eq('id',d.id).eq('owner',user.id).eq('updated',d.updated):shows().insert(row)).select('id').maybeSingle())
+  if(!saved)throw Error('This exhibition changed. Open the latest version before saving.')
+  committed=true
   const unused=old.filter(x=>!works.some(y=>y.path===x.path)).map(x=>x.path)
-  if(unused.length)await bucket.remove(unused)
+  if(unused.length)await bucket.remove(unused).catch(()=>{})
   return saved
- }catch(e){if(uploaded.length)await bucket.remove(uploaded);throw e}
+ }catch(e){if(!committed&&uploaded.length)await bucket.remove(uploaded);throw e}
 }
 export async function googleLogin(artist,story){
  sessionStorage.setItem('lp-return',JSON.stringify({artist,story,time:Date.now()}))
@@ -67,8 +70,14 @@ export async function cloud(path,method='GET',d={}){
  const {session}=await result(db.auth.getSession())
  const user=session?.user
  if(path==='gallery'){
-  const [artists,rows]=await Promise.all([result(db.from('profiles').select().eq('artist',true)),result(shows().select(summary).eq('status','published').order('updated',{ascending:false}))])
-  return {artists,shows:rows.map(flat)}
+  const [artists,rows]=await Promise.all([result(db.from('profiles').select().eq('artist',true)),result(shows().select(summary+',cover:works->0->>path').eq('status','published').order('updated',{ascending:false}))])
+  const paths=rows.map(r=>r.cover).filter(Boolean)
+  const covers=new Map()
+  if(paths.length){
+   const {data}=await bucket.createSignedUrls(paths,1800).catch(()=>({}))
+   for(const img of data||[])if(img.signedUrl)covers.set(img.path,img.signedUrl)
+  }
+  return {artists,shows:rows.map(r=>({...flat(r),cover:covers.get(r.cover)}))}
  }
  if(path.startsWith('show/')){
   const s=flat(await result(shows().select(summary+',works').eq('id',path.slice(5)).single()))
@@ -104,7 +113,7 @@ export async function cloud(path,method='GET',d={}){
  }
  if(path==='shows'){
   if(method==='DELETE'){
-   const {works}=await result(shows().delete().eq('owner',user.id).eq('id',d.id).select('works').single())
+   const {works}=await result(shows().delete().eq('owner',user.id).eq('id',d.id).eq('updated',d.updated).select('works').single())
    if(works.length)await bucket.remove(works.map(w=>w.path))
    return {ok:true}
   }

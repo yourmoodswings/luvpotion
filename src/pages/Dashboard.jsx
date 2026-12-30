@@ -33,6 +33,8 @@ export function Reading({stories,saved=[],toggle,action}){
 
 export default function Dashboard({user,library,api,studio=false}){
  const {me,shows=[]}=user
+ const [stage,filter]=useState('all')
+ const visible=shows.filter(s=>stage==='all'||s.status===stage)
  const [marks,mark]=useState(null),[error,fail]=useState(''),[busy,lock]=useState(false)
  const saved=marks??library?.saved
  async function toggle(id){
@@ -60,7 +62,9 @@ export default function Dashboard({user,library,api,studio=false}){
  {!me.artist?<p>Add your name, location and a short biography, then build a show with up to ten works.</p>:!shows.length&&<p>Choose a title, upload your first work and save a private draft before you launch.</p>}
  <div className="hub-actions"><Link className="ms-btn" to={me.artist?'/studio/show':'/studio'}>{me.artist?'+ New exhibition':'Create artist profile'}</Link>
  {me.artist&&<Link to={'/artists/profile/'+me.id}>Public portfolio ↗</Link>}</div>
- {shows.map(s=><div className="hub-item" key={s.id}><Link to={'/exhibitions/view/'+s.id}><small>{s.status} {s.updated&&' · '+new Date(s.updated).toLocaleDateString()}</small><strong>{s.title}</strong></Link><Link to={'/studio/show/'+s.id}>Edit →</Link></div>)}
+ {shows.length>0&&<div className="hub-tools">{Object.entries({all:'All',draft:'Drafts',submitted:'In review',published:'On view'}).map(([s,label])=><button key={s} aria-pressed={stage===s} onClick={()=>filter(s)}>{label} · {s==='all'?shows.length:shows.filter(x=>x.status===s).length}</button>)}</div>}
+ {shows.length>0&&!visible.length&&<p>No exhibitions in this section.</p>}
+ {visible.map(s=><div className="hub-item" key={s.id}><Link to={'/exhibitions/view/'+s.id}><small>{s.status} {s.updated&&' · '+new Date(s.updated).toLocaleDateString()}</small><strong>{s.title}</strong></Link><Link to={'/studio/show/'+s.id}>Edit →</Link></div>)}
  </section>
  <section className="hub-panel"><small>ROOTS</small><h2>Reading room</h2>
  {library?.error?<p role="alert">{library.error}</p>:!library?<p>Opening library…</p>:<Reading stories={library.stories} saved={saved} toggle={toggle}/>}</section>

@@ -33,7 +33,7 @@ function Form({children,submit}){
 }
 function Shows({rows=[],edit=false}){
  return <div className="ms-grid">{rows.map(s=><article key={s.id}>
- <small>{edit?s.status:s.city||'Exhibition'}</small>
+ {s.cover&&<Link to={'/exhibitions/view/'+s.id}><img className="show-cover" loading="lazy" src={s.cover} alt={s.title}/></Link>}<small>{edit?s.status:s.city||'Exhibition'}</small>
  <h2><Link to={'/exhibitions/view/'+s.id}>{s.title}</Link></h2>
  {edit?<Link to={'/studio/show/'+s.id}>Edit exhibition →</Link>:<Link to={'/artists/profile/'+s.owner}>{s.name}</Link>}</article>)}</div>
 }
@@ -63,41 +63,74 @@ function Library(){
  {!list.length&&<p>{search?'No matching stories.':'Open a story in ROOTS and tap Save story to keep it here.'}</p>}
  <div className="ms-grid">{list.map(s=><article key={s.id}><small>{s.place}</small><h2><Link to={'/roots/'+s.id+'/'}>{s.title}</Link></h2></article>)}</div></>
 }
-function ExhibitionEditor({id}){
+function ExhibitionEditor({id,owner}){
  const record=useData(id?'show/'+id:null),[items,set]=useState(null),[err,fail]=useState(''),[adding,pending]=useState(false),go=useNavigate()
  const works=items??record?.works??[]
+ const [saving,lock]=useState(false),[preview,toggle]=useState(false),[title,rename]=useState(null),[statement,write]=useState(null)
+ const heading=title??record?.title??'',body=statement??record?.story??''
+ const changed=items!==null||title!==null||statement!==null
+ useEffect(()=>{
+  if(!changed)return
+  const guard=e=>{e.preventDefault();e.returnValue=''}
+  window.addEventListener('beforeunload',guard)
+  return()=>window.removeEventListener('beforeunload',guard)
+ },[changed])
+ if(id&&record?.owner&&record.owner!==owner)return <Link to="/studio">You can only edit your own exhibitions. Return to studio →</Link>
  if(id&&(!record||record.error))return <p>{record?.error||'Opening exhibition…'}</p>
  async function image(e){
- const file=e.target.files[0];e.target.value=''
- if(!file)return
+ const files=Array.from(e.target.files);e.target.value=''
+ if(!files.length)return
+ if(files.length+works.length>10)return fail('Choose up to '+(10-works.length)+' more works.')
+ const batch=[]
  pending(true);fail('')
- try{
+ try{for(const file of files){
+
  const original=await createImageBitmap(file),canvas=document.createElement('canvas'),scale=Math.min(1,1200/Math.max(original.width,original.height))
  canvas.width=original.width*scale;canvas.height=original.height*scale
  const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(original,0,0,canvas.width,canvas.height);original.close()
- const image=canvas.toDataURL('image/jpeg',.82)
+ let image=canvas.toDataURL('image/jpeg',.84)
+ for(const q of [.76,.66,.55])if(image.length>650000)image=canvas.toDataURL('image/jpeg',q)
  if(image.length>650000)throw Error('This image is too large. Choose a smaller file.')
- set([...works,{image,title:'',medium:''}])
+ batch.push({image,title:'',medium:''})
+ }
+ set([...works,...batch])
  }catch(e){fail(e.message)}finally{pending(false)}
  }
- return <><Link to="/studio">← Studio</Link><h1>{id?'Edit exhibition':'New exhibition'}</h1>
- <Form submit={async(d,action)=>{
+ return <><Link to="/studio" onClick={e=>{if(changed&&!confirm("Leave without saving?"))e.preventDefault()}}>← Studio</Link><h1>{id?'Edit exhibition':'New exhibition'}</h1>
+ <div className="ms-row"><small>{record?.status||'New'} · {works.length}/10 works</small><button type="button" disabled={adding||saving} onClick={()=>toggle(!preview)}>{preview?'Return to editor':'Preview exhibition'}</button></div>
+ {preview?<><h2>{heading||'Untitled exhibition'}</h2><p>{body}</p><Artworks works={works}/><button onClick={()=>toggle(false)}>Continue editing</button></>:<Form submit={async(d,action)=>{
+ if(!action)action="draft"
  if(adding)throw Error('Wait for the artwork to load.')
- const payload={id,title:d.title,story:d.story,works,submit:action==='publish'||action==='submit',launch:action==='publish'}
+ if(!heading.trim()||!body.trim()||works.some(w=>!w.title.trim()))throw Error('Add a title, statement and a name for each work.')
+ if(action==='publish'&&!confirm('Make this exhibition publicly visible now?'))return
+ if(record?.status==='published'&&action!=='publish'&&!confirm('This will take your public exhibition offline. Continue?'))return
+ const payload={id,updated:record?.updated,title:heading.trim(),story:body.trim(),works,submit:action==='publish'||action==='submit',launch:action==='publish'}
  if(sharedRequired&&new Blob([JSON.stringify(payload)]).size>2000000)throw Error('This exhibition exceeds 2 MB. Use smaller artwork files.')
- const result=await api('shows','POST',payload)
+ lock(true)
+ let result
+ try{result=await api('shows','POST',payload)}finally{lock(false)}
  go(payload.launch?'/exhibitions/view/'+result.id:'/studio')
  }}>
- {field('Exhibition title','title',record?.title,120)}{story('Artist statement','story',record?.story,2400)}
- <h2>Artwork · {works.length}/10</h2>
- {works.map((work,i)=><article key={i}><img alt={work.title} src={work.image}/>{['title','medium'].map(key=><label key={key}>{key==='title'?'Artwork title':'Medium and year'}<input maxLength={100} required={key==='title'} value={work[key]} onChange={e=>set(works.map((w,j)=>i===j?{...w,[key]:e.target.value}:w))}/></label>)}
- <div className="ms-row">{i>0&&<button type="button" onClick={()=>{const a=works.slice();[a[i],a[i-1]]=[a[i-1],a[i]];set(a)}}>Move up</button>}<button type="button" onClick={()=>set(works.filter((_,j)=>i!==j))}>Remove artwork</button></div></article>)}
- {works.length<10&&<label>Add artwork<input type="file" accept="image/jpeg,image/png,image/webp" disabled={adding} onChange={image}/></label>}
- {err&&<p role="alert">{err}</p>}
+ <label>Exhibition title<input value={heading} required maxLength={120} onChange={e=>rename(e.target.value)}/></label>
+ <label>Artist statement<textarea value={body} required maxLength={2400} onChange={e=>write(e.target.value)}/></label>
+ {saving&&<p role="status">Saving exhibition…</p>}<fieldset disabled={adding}>
+ <p>The first artwork becomes the cover. Select multiple images to add them together.</p><h2>Artwork · {works.length}/10</h2>
+ {works.map((work,i)=><article key={i}><small>{i===0?'Cover · 01':'Work '+(i+1)}</small><img alt={work.title} src={work.image}/>{['title','medium'].map(key=><label key={key}>{key==='title'?'Artwork title':'Medium and year'}<input maxLength={100} required={key==='title'} value={work[key]} onChange={e=>set(works.map((w,j)=>i===j?{...w,[key]:e.target.value}:w))}/></label>)}
+ <div className="ms-row">{i>0&&<button type="button" onClick={()=>{const a=works.slice();[a[i],a[i-1]]=[a[i-1],a[i]];set(a)}}>Move up</button>}{i>0&&<button type="button" onClick={()=>set([work,...works.filter((_,j)=>i!==j)])}>Use as cover</button>}<button type="button" onClick={()=>set(works.filter((_,j)=>i!==j))}>Remove artwork</button></div></article>)}
+ {works.length<10&&<label>Add artwork<input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={adding} onChange={image}/></label>}
+ {adding&&<p role="status">Preparing images…</p>}{err&&<p role="alert">{err}</p>}
  <p>Launch makes your exhibition public immediately. Saving as a draft or requesting review keeps it private.</p>
  <div className="ms-row"><button value="draft">Save draft</button><button value="submit" disabled={!works.length}>Request review</button><button className="ms-accent" disabled={!works.length} value="publish">Launch exhibition</button>
- {id&&<button type="button" onClick={async()=>{if(confirm('Delete this exhibition and its artworks?'))try{await api('shows','DELETE',{id});go('/studio')}catch(e){fail(e.message)}}}>Delete exhibition</button>}</div>
- </Form></>
+ {id&&<button type="button" onClick={async()=>{if(confirm('Delete this exhibition and its artworks?'))try{await api('shows','DELETE',{id,updated:record.updated});go('/studio')}catch(e){fail(e.message)}}}>Delete exhibition</button>}</div>
+ </fieldset></Form>}</>
+}
+function Artworks({works}){
+ const [index,choose]=useState(null)
+ if(!works.length)return <p>No artwork added yet.</p>
+ return <div className="lp-wall">{works.map((w,i)=><button type="button" key={i} onClick={()=>choose(i)}><img loading="lazy" alt={w.title} src={w.image}/><strong>{w.title||'Untitled'}</strong><span>{w.medium}</span></button>)}
+ {index!==null&&<dialog ref={el=>{if(el&&!el.open)el.showModal()}} onCancel={()=>choose(null)}><button onClick={()=>choose(null)}>Close</button>
+ <img src={works[index].image} alt={works[index].title}/><p>{works[index].title} · {works[index].medium}</p>
+ <div className="ms-row"><button disabled={!index} onClick={()=>choose(index-1)}>Previous</button>{index+1} / {works.length}<button disabled={index===works.length-1} onClick={()=>choose(index+1)}>Next</button></div></dialog>}</div>
 }
 function GoogleButton({artist,story}){
  const [enabled,enable]=useState(false),[error,fail]=useState('')
@@ -119,6 +152,8 @@ function Screen({page}){
  const user=useData('me'),gallery=useData(['artists','artist'].includes(page)?'gallery':null),show=useData(page==='show'?'show/'+id:null)
  const library=useData(user?.me&&['account','studio'].includes(page)?'library':null)
  const me=user?.me
+ const [query,search]=useState('')
+ const artists=gallery?.artists?.filter(a=>[a.name,a.city,a.bio].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
  if(page==='artists'||page==='artist'){
  if(gallery?.error)return <p role="alert">{gallery.error}</p>
  if(page==='artist'){
@@ -128,11 +163,14 @@ function Screen({page}){
  }
  return <><div className="ms-row"><h1>Artists</h1><Link className="ms-btn" to={me?'/studio':'/join?artist=1'}>{me?.artist?'My studio':'Create artist profile'} ↗</Link></div>
  <div className="ms-feature"><img src="/assets/ika/aje.webp" alt="Anietie James Ekiko"/><div><small>Featured artist</small><h2>Anietie James Ekiko</h2><p>How does a towel become a sculpture? Step inside the making of IKA.</p><Link to="/artists/the-maker">Visit portfolio →</Link></div></div>
- <div className="ms-grid">{gallery?.artists.map(a=><article key={a.id}><small>{a.city}</small><h2><Link to={'/artists/profile/'+a.id}>{a.name}</Link></h2><p>{a.bio}</p></article>)}</div></>
+ <label>Find an artist<input type="search" value={query} onChange={e=>search(e.target.value)} placeholder="Name, city or practice"/></label>
+ {artists?.length===0&&<p>{query?'No matching artists.':'No additional artists listed yet.'}</p>}
+ <div className="ms-grid">{artists?.map(a=><article key={a.id}>
+ {gallery.shows.find(s=>s.owner===a.id&&s.cover)&&<img className="show-cover" alt="" loading="lazy" src={gallery.shows.find(s=>s.owner===a.id&&s.cover).cover}/>} <small>{a.city}</small><h2><Link to={'/artists/profile/'+a.id}>{a.name}</Link></h2><p>{a.bio}</p></article>)}</div></>
  }
  if(page==='show'){
  if(!show||show.error)return <p>{show?.error||'Opening exhibition…'}</p>
- return <><small>{show.status==='published'?'On view':show.status+' · private preview'}</small><h1>{show.title}</h1><Link to={'/artists/profile/'+show.owner}>{show.name}</Link><p>{show.story}</p>{show.works.map((w,i)=><figure key={i}><img alt={w.title} src={w.image}/><figcaption>{w.title} · {w.medium}</figcaption></figure>)}{me?.id===show.owner&&<Link to={'/studio/show/'+id}>Edit exhibition →</Link>}</>
+ return <><small>{show.status==='published'?'On view':show.status+' · private preview'}</small><h1>{show.title}</h1><Link to={'/artists/profile/'+show.owner}>{show.name}</Link><p>{show.story}</p><Artworks key={id} works={show.works}/>{me?.id===show.owner&&<Link to={'/studio/show/'+id}>Edit exhibition →</Link>}</>
  }
  if(!user||user.error)return <p role="status">{user?.error||'Opening account…'}</p>
  const artist=params.has('artist')||page==='studio'||page==='edit',join=page==='join',suffix=artist?'?artist=1':location.search
@@ -149,7 +187,7 @@ function Screen({page}){
  </Form>{!artist&&<Link to="/join?artist=1">Join as an artist →</Link>}</div><img alt="Detail of IKA" src="/assets/ika/paint-detail.webp"/></div>
  if(me.paused&&['edit','profile','studio'].includes(page))return <p>Editing and new order requests are paused for this account. <Link to="/account">My account →</Link></p>
  if(page==='shelf')return <Library/>
- if(page==='edit'&&me.artist)return <ExhibitionEditor id={id}/>
+ if(page==='edit'&&me.artist)return <ExhibitionEditor key={id||'new'} owner={me.id} id={id}/>
  if(page==='studio'&&me.artist)return <Dashboard studio user={user} library={library} api={api}/>
  if(page==='profile'||artist||join)return <><small>Profile settings</small><h1>{artist?'Set up your artist profile':'Edit profile'}</h1><Form submit={async d=>{
  await api('profile','PUT',{...d,artist:!!d.artist});window.location.assign(d.artist?'/studio':'/account')

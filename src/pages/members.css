@@ -26,3 +26,16 @@
 .members .ms-auth img{border-radius:48% 48% 0 0;max-height:65vh}
 @media(max-width:760px){.lp-world .members{padding:100px 5vw 120px}.members :is(.ms-auth,.ms-feature){grid-template-columns:1fr}.members .ms-auth img{display:none}.members .ms-feature img{height:300px}.members h1+.ms-btn,.members h2+.ms-btn{margin-left:0}.members .ms-row{gap:14px}.members .ms-btn{font-size:14px}.members.inline{padding-bottom:28px}}
 
+.members .lp-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin:26px 0}
+.members .lp-wall>button{background:#eee9df;color:#211d19;border-radius:15px;text-align:left;overflow:hidden;padding:0 0 18px}
+.members .lp-wall>button:hover{background:#f6b6d0}
+.members .lp-wall>button img,.members img.show-cover{height:clamp(220px,36vw,440px);object-fit:contain;background:#211e1b;margin-bottom:16px}
+.members .lp-wall strong,.members .lp-wall span{display:block;padding:3px 16px}
+.members .lp-wall span{font-weight:400}
+.members .lp-wall dialog{margin:auto;width:min(940px,96vw);max-height:95dvh;border:0;padding:16px;background:#faf7ef;color:#211d19;border-radius:18px}
+.members .lp-wall dialog::backdrop{background:#100e0de8}
+.members .lp-wall dialog img{max-height:58dvh;margin-top:12px}
+.members .lp-wall dialog button{padding:12px 15px}
+.members fieldset,.members input,.members textarea,.members .hub-panel{box-sizing:border-box;min-width:0;max-width:100%}
+.members .ms-row{flex-wrap:wrap}
+.members #desk-drafts{scroll-margin:32px}
