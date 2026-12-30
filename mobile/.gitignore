@@ -1,0 +1,4 @@
+.expo/
+dist/
+review-*.png
+library.json

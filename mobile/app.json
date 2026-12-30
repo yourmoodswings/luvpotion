@@ -1,0 +1,1 @@
+{"expo":{"name":"LUVPOTION","slug":"luvpotion-art","scheme":"luvpotion","version":"1.0.0","icon":"./icon.png","orientation":"portrait","userInterfaceStyle":"light","ios":{"bundleIdentifier":"art.luvpotion.app","infoPlist":{"ITSAppUsesNonExemptEncryption":false}},"android":{"package":"art.luvpotion.app"},"plugins":["expo-secure-store","expo-notifications"]}}
