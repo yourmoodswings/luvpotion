@@ -24,7 +24,7 @@
  .lp-world .get-art h2{font-size:clamp(31px,9vw,48px)!important;margin:12px 0}
  .get-art>div,.get-actions{padding:20px}
  .get-art small img{width:28px;height:28px}
- .get-art>img{max-height:220px;object-fit:cover}
+ .get-art>img{height:auto;object-fit:contain}
  .get-actions{font-size:15px}
 }
 .get-actions svg{display:inline-block}
