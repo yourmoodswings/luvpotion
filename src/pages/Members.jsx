@@ -169,7 +169,8 @@ function Screen({page}){
  {gallery.shows.find(s=>s.owner===a.id&&s.cover)&&<img className="show-cover" alt="" loading="lazy" src={gallery.shows.find(s=>s.owner===a.id&&s.cover).cover}/>} <small>{a.city}</small><h2><Link to={'/artists/profile/'+a.id}>{a.name}</Link></h2><p>{a.bio}</p></article>)}</div></>
  }
  if(page==='show'){
- if(!show||show.error)return <p>{show?.error||'Opening exhibition…'}</p>
+ if(!show)return <p role="status">Opening exhibition…</p>
+ if(show.error)return <><h1>Exhibition unavailable</h1><p>{show.error}</p><div className="ms-row"><Link to="/exhibitions">Browse exhibitions</Link><Link to="/studio">Open your studio</Link></div></>
  return <><small>{show.status==='published'?'On view':show.status+' · private preview'}</small><h1>{show.title}</h1><Link to={'/artists/profile/'+show.owner}>{show.name}</Link><p>{show.story}</p><Artworks key={id} works={show.works}/>{me?.id===show.owner&&<Link to={'/studio/show/'+id}>Edit exhibition →</Link>}</>
  }
  if(!user||user.error)return <p role="status">{user?.error||'Opening account…'}</p>

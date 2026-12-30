@@ -80,7 +80,9 @@ export async function cloud(path,method='GET',d={}){
   return {artists,shows:rows.map(r=>({...flat(r),cover:covers.get(r.cover)}))}
  }
  if(path.startsWith('show/')){
-  const s=flat(await result(shows().select(summary+',works').eq('id',path.slice(5)).single()))
+  const row=await result(shows().select(summary+',works').eq('id',path.slice(5)).maybeSingle())
+  if(!row)throw Error('This exhibition is private or no longer available.')
+  const s=flat(row)
   return {...s,works:await images(s.works)}
  }
  if(path==='library'){
