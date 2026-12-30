@@ -126,6 +126,9 @@ export async function cloud(path,method='GET',d={}){
 export async function review(path,method='GET',data){
  if(path.startsWith('shows/'))return cloud('show/'+path.slice(6))
  if(method==='GET')return (await result(shows().select(summary).in('status',['submitted','published']).order('updated',{ascending:false}))).map(flat)
+ if(method==='PATCH'&&data.status==='draft'){
+  return result(db.rpc('lp_return_show_to_draft',{target:data.id,revision:data.updated}))
+ }
  const action=method==='DELETE'?shows().delete({count:'exact'}):shows().update({status:data.status},{count:'exact'})
  const {error,count}=await action.eq('id',data.id).eq('updated',data.updated)
  if(error||count!==1)throw Error(error?.message||'Refresh before reviewing this revision.')

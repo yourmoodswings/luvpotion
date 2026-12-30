@@ -34,6 +34,6 @@ export default function CloudAdmin(){
  {['signedOut','expired'].includes(access?.status)&&<p>{access.status==='expired'?'Your session expired.':'You’re signed out.'} <Link to="/account?next=admin">Sign in to the publishing desk ↗</Link></p>}
  {access?.status==='member'&&<p>Signed in as <strong>{access.name}</strong>. This account does not have publishing access. <Link to="/account">Open account ↗</Link></p>}
  {['error','member'].includes(access?.status)&&<button type="button" onClick={()=>retry(n=>n+1)}>Check access again</button>}
- {access?.status==='admin'&&<Desk busy={busy} name={access.name} review={review} run={run}/> }
+ {access?.status==='admin'&&<Desk clearError={()=>fail('')} busy={busy} name={access.name} review={review} run={run}/> }
  </div></section></main>
 }

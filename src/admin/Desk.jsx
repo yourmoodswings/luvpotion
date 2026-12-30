@@ -11,7 +11,7 @@ import People from './People'
 import index from 'virtual:pocket-index'
 const originals=new Map(Object.values(index).filter(x=>x[3]).map(x=>[x[3],x[4]]))
 const types={ROOTS:'roots',Shop:'shop',Auctions:'auctions',Exhibitions:'exhibitions'}
-export default function Desk({name,review,run,busy}){
+export default function Desk({name,review,run,busy,clearError}){
  const dirty=useRef(false),version=useRef(0)
  const [query,search]=useState(''),[orders,count]=useState(null)
  const labels=Object.fromEntries(Object.entries(types).map(([label,key])=>[key,label]))
@@ -32,6 +32,8 @@ export default function Desk({name,review,run,busy}){
   return()=>window.removeEventListener('beforeunload',guard)
  },[])
  function go(next,create=false){
+  if(busy)return
+  clearError()
   if(dirty.current&&!confirm('Leave and discard unsaved edits?'))return
   dirty.current=false;set({tab:next,create,serial:serial+1});window.scrollTo(0,0);load()
  }
