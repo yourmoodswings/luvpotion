@@ -1,5 +1,5 @@
 const pages = {
- '/app/':['LUVPOTION app | Art, exhibitions and ROOTS','Install LUVPOTION, explore African art exhibitions, shop the collection and save ROOTS stories to your reading list.','CollectionPage'],
+ '/app/':['Get LUVPOTION | Android APK and iPhone web app','Download the Android APK or add LUVPOTION to your iPhone Home Screen. Explore exhibitions, shop art and read ROOTS.','CollectionPage'],
  '/':['LUVPOTION | Nigerian & African History Through Art','Explore African history through art, archival photographs and short films. Read ROOTS, meet Nigerian artists and discover exhibitions and collectible objects.','WebPage'],
  '/roots/':['ROOTS | Nigerian and African history stories | LUVPOTION','Read stories about African people, music, art and everyday life. Explore archival sources, short films and editions for young readers.','CollectionPage'],
  '/roots/listen/':['ROOTS podcast | LUVPOTION','Listen to stories of Nigerian radio, education and everyday life from the ROOTS archive.','CollectionPage'],

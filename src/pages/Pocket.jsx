@@ -5,25 +5,7 @@ import entries from 'virtual:pocket-index'
 import {published,mergeStories} from '../lib/publishing'
 import {Shelf} from './Shelf'
 
-function Install(){
- const [help,setHelp]=useState(false)
- const [installed,setInstalled]=useState(()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone)
- useEffect(()=>{
-  const done=()=>setInstalled(true)
-  window.addEventListener('appinstalled',done)
-  return ()=>window.removeEventListener('appinstalled',done)
- },[])
- if(installed)return null
- async function install(){
-  const prompt=window.potionInstall
-  if(!prompt)return setHelp(!help)
-  window.potionInstall=null
-  try{await prompt.prompt();if((await prompt.userChoice).outcome==='accepted')setInstalled(true)}
-  catch{setHelp(true)}
- }
- return <><button aria-expanded={help} onClick={install}>{help?'Close guide':'＋ Install app'}</button>
- {help&&<aside><p><b>iPhone or iPad</b> · In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown.</p><p><b>Android</b> · Open Chrome’s menu and choose Install app or Add to Home screen.</p></aside>}</>
-}
+import Install from './Install'
 const base=Object.values(entries).filter(x=>x[3]).map(x=>({id:x[3],title:x[4],description:x[1]}))
 const destinations=[['IKA · Anietie James Ekiko','/artists/the-maker','film sculpture painting'],['METAVASE · Online exhibition','/exhibitions/metavase','ika'],['Shop','/drops','vase concrete collect ika'],['Audio stories','/roots/listen/','podcast'],['Exhibitions','/exhibitions'],['Artists','/artists'],['Artist studio','/studio'],['Auctions','/auctions'],['Order requests','/account/requests'],['Account','/account'],['Saved stories','/account/shelf'],['ROOTS','/roots/']]
 function Finder(){
@@ -59,7 +41,7 @@ export default function Pocket(){
  const [selected,pick]=useState(0)
  const [category,id,image,headline,summary]=paths[selected]
  return <div className="pocket edition">
- <header><h1>Explore</h1><Install/></header><Finder/>
+ <Install/><header id="explore" tabIndex={-1}><h1>Explore</h1></header><Finder/>
  <div className="edition-tabs" role="group" aria-label="Choose a story theme">
  {paths.map(([name],i)=><button key={name} aria-pressed={selected===i} onClick={()=>pick(i)}>{name}</button>)}</div>
  <div className="edition-spread">

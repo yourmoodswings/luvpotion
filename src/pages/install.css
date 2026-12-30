@@ -1,0 +1,33 @@
+.get-app{display:grid;grid-template-columns:1.35fr 1fr;margin:0 0 42px;border:1px solid #251e1926;border-radius:24px;overflow:hidden;background:#fffdf7;color:#211d19}
+.get-art{display:flex;flex-direction:column;justify-content:space-between;background:#f3b5cf}
+.get-art>div,.get-actions{padding:clamp(24px,4vw,56px)}
+.get-art small{display:flex;align-items:center;gap:10px}
+.get-art small img{border-radius:12px;border:1px solid #211d1926}
+.lp-world .get-art h2{font:800 clamp(44px,5.5vw,76px)/.98 system-ui!important;letter-spacing:-.065em!important;margin:24px 0 16px}
+.get-art>img{width:100%;display:block;margin-top:auto}
+.get-art p{max-width:36ch;line-height:1.5;margin:0}
+.get-actions{display:flex;flex-direction:column;gap:18px;justify-content:center;min-width:0}
+.get-actions section{border-bottom:1px solid #211d1926;padding-bottom:16px}
+.get-actions h3{font:bold 24px/1.2 system-ui;letter-spacing:-.04em;margin:0 0 12px}
+.get-actions ol{padding-left:22px;margin:0;line-height:1.5}
+.get-actions li+li{margin-top:8px}
+.get-actions svg{vertical-align:middle}
+.pocket .get-download{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 22px;border-radius:30px;background:#dcef64;font-weight:bold}
+.get-download span{font-size:25px}
+.pocket .get-download:hover{background:#211d19;color:#fff}
+.get-actions summary{cursor:pointer;padding:14px 0 8px;font-size:14px}
+.get-actions code{display:block;overflow-wrap:anywhere;font-size:12px}
+.pocket .get-skip{font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:12px 0;text-align:center}
+.pocket #explore{scroll-margin-top:90px}
+@media(max-width:800px){
+ .get-app{grid-template-columns:100%;border-radius:18px}
+ .lp-world .get-art h2{font-size:clamp(31px,9vw,48px)!important;margin:12px 0}
+ .get-art>div,.get-actions{padding:20px}
+ .get-art small img{width:28px;height:28px}
+ .get-art>img{max-height:220px;object-fit:cover}
+ .get-actions{font-size:15px}
+}
+.get-actions svg{display:inline-block}
+.get-actions ol{list-style:decimal outside}
+.get-actions li::marker{font-weight:bold}
+.lp-world .get-actions details{border:0;margin:0;padding:0}
