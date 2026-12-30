@@ -145,7 +145,7 @@ function GoogleButton({artist,story}){
  if(!enabled)return null
  return <><button className="ms-google" type="button" onClick={async()=>{
   try{await (await import('../lib/cloud')).googleLogin(artist,story)}catch{fail('Could not open Google sign-in. Try again.')}
- }}>Continue with Google</button>{error&&<p role="alert">{error}</p>}<p>or use your username</p></>
+ }}>Continue with Google</button>{error&&<p role="alert">{error}</p>}<a href="/privacy.html">Privacy policy</a><p>or use your username</p></>
 }
 function Screen({page}){
  const {id}=useParams(),location=useLocation(),params=new URLSearchParams(location.search)
