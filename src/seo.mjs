@@ -7,6 +7,7 @@ const pages = {
  '/ika/':['IKA by Anietie James Ekiko | LUVPOTION','See how a towel and cement become a sculptural surface for stories in IKA by Anietie James Ekiko and collaborating artists.'],
  '/artists/':['Artists | LUVPOTION','Meet the artists behind LUVPOTION exhibitions and explore their work and creative practice.','CollectionPage'],
  '/exhibitions/':['Art exhibitions | LUVPOTION','Explore LUVPOTION exhibitions and the stories behind the art on display.','CollectionPage'],
+ '/exhibitions/heads-of-state/':['Heads of State | LUVPOTION','Explore ten paintings by Anietie James Ekiko, the investigation board and The Storm Rider.'],
  '/exhibitions/metavase/':['Metavase exhibition | LUVPOTION','Visit the Metavase digital exhibition and explore the collection at LUVPOTION.'],
  '/drops/':['Art shop | LUVPOTION','Discover collectible objects, art and artist merchandise from LUVPOTION.','CollectionPage'],
  '/auctions/':['Art auctions | LUVPOTION','Explore the LUVPOTION auction room for art and collectible objects.']

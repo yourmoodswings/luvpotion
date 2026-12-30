@@ -15,7 +15,7 @@ export default function SiteLayout({children}) {
  const section=location.pathname.split('/')[1]||'home';
  const projectTheme=location.pathname==='/ika'||location.pathname.startsWith('/exhibitions/metavase')||location.pathname==='/drops/metavase-flower-vase';
  const cinematic=location.pathname==='/exhibitions/heads-of-state'&&/^#chapter-\d+$/.test(location.hash);
- const dark=(section==='home'&&new URLSearchParams(location.search).has('scene'))||section==='discover'||(section==='exhibitions'&&location.pathname!=='/exhibitions')||section==='auctions'||location.pathname==='/artists/the-maker/practice';
+ const dark=(section==='home'&&new URLSearchParams(location.search).has('scene'))||section==='discover'||(section==='exhibitions'&&location.pathname!=='/exhibitions'&&!location.pathname.startsWith('/exhibitions/heads-of-state'))||section==='auctions'||location.pathname==='/artists/the-maker/practice';
  useEffect(()=>{setOpen(false);window.scrollTo({top:0,behavior:'instant'});document.getElementById('main-content')?.focus({preventScroll:true});syncHead(location.pathname);},[location.pathname,section]);
  useEffect(()=>{const close=e=>{if(e.key==='Escape'&&open){setOpen(false);menu.current?.focus();}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[open]);
  return <div className={`lp-world ${projectTheme?'ika-project':''} page-${section} ${dark?'lp-dark':''} ${cinematic?'cinematic-shell':''}`}><a href="#main-content" className="gallery-skip">Skip to content</a>

@@ -7,7 +7,7 @@ import {Shelf} from './Shelf'
 
 import Install from './Install'
 const base=Object.values(entries).filter(x=>x[3]).map(x=>({id:x[3],title:x[4],description:x[1]}))
-const destinations=[['IKA · Anietie James Ekiko','/artists/the-maker','film sculpture painting'],['METAVASE · Online exhibition','/exhibitions/metavase','ika'],['Shop','/drops','vase concrete collect ika'],['Audio stories','/roots/listen/','podcast'],['Exhibitions','/exhibitions'],['Artists','/artists'],['Artist studio','/studio'],['Auctions','/auctions'],['Order requests','/account/requests'],['Account','/account'],['Saved stories','/account/shelf'],['ROOTS','/roots/']]
+const destinations=[['Heads of State','/exhibitions/heads-of-state/','paintings leaders museum cinema Murtala'],['IKA · Anietie James Ekiko','/artists/the-maker','film sculpture painting'],['METAVASE · Online exhibition','/exhibitions/metavase','ika'],['Shop','/drops','vase concrete collect ika'],['Audio stories','/roots/listen/','podcast'],['Exhibitions','/exhibitions'],['Artists','/artists'],['Artist studio','/studio'],['Auctions','/auctions'],['Order requests','/account/requests'],['Account','/account'],['Saved stories','/account/shelf'],['ROOTS','/roots/']]
 function Finder(){
  const [q,search]=useState(''),[rows,set]=useState(null),[offline,signal]=useState(!navigator.onLine)
  const term=q.toLowerCase().trim(),active=Boolean(term)
@@ -52,7 +52,7 @@ export default function Pocket(){
  </div>
  <div className="edition-index">
  <section><h2>Inside ROOTS</h2><Link className="pocket-row" to="/roots/">Browse all stories ↗</Link><Link className="pocket-row" to="/roots/listen/">Listen to the audio series ↗</Link><Link className="pocket-row" to="/account/shelf">My reading shelf ↗</Link></section>
- <section><h2>Art &amp; artists</h2><Link className="pocket-row" to="/artists">Meet the artists ↗</Link><Link className="pocket-row" to="/drops">Visit the shop ↗</Link><Link className="pocket-row" to="/auctions">Auction previews ↗</Link></section>
+ <section><h2>Art &amp; artists</h2><Link className="pocket-row" to="/exhibitions/heads-of-state/">Heads of State ↗</Link><Link className="pocket-row" to="/artists">Meet the artists ↗</Link><Link className="pocket-row" to="/drops">Visit the shop ↗</Link><Link className="pocket-row" to="/auctions">Auction previews ↗</Link></section>
  <section><h2>Your space</h2><Link className="pocket-row" to="/account">My account ↗</Link><Link className="pocket-row" to="/studio">Artist studio ↗</Link><Link className="pocket-row" to="/account/requests">Order requests ↗</Link></section>
  </div><Shelf/>
  </div>
