@@ -1,8 +1,10 @@
+import {handheld} from './handheld.mjs'
 import {resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 export function pocketWorker(){
- return {...compactIndex,name:'pocket-worker',generateBundle:{order:'post',handler(_,bundle){
+ return {...compactIndex,name:'pocket-worker',generateBundle:{order:'post',async handler(_,bundle){
+  const appFiles=await handheld(this)
   const files=new Set(['/index.html'])
   function include(name){
    if(files.has('/'+name))return
@@ -13,7 +15,7 @@ export function pocketWorker(){
   }
   for(const [name,item] of Object.entries(bundle))if(item.isEntry||item.name==='Pocket')include(name)
   files.delete('/index.html')
-  const list=JSON.stringify([...files])
+  const list=JSON.stringify([...files,...appFiles])
   const source=readFileSync('scripts/pocket-worker.js','utf8').replace('__FILES__',list)
   this.emitFile({type:'asset',fileName:'sw.js',source:source.replace('__VERSION__',createHash('sha256').update(source).digest('hex').slice(0,16))})
  }}}

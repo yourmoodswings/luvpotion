@@ -1,0 +1,2 @@
+export const exhibition={slug:'heads-of-state',title:'HEADS OF STATE',artist:'Anietie James Ekiko',owner:'the-maker',text:'Two faces return. The uniforms change. Follow the transfer of power across 17 files of Nigerian political history.',cover:'/assets/exhibitions/tafawa-mobile.png'}
+export const vases={slug:'heads-of-state-painted-vases',title:'HEADS OF STATE — Painted flower vases',collection:exhibition.slug,text:'The series takes Nigerian political history off the flat canvas and onto the curved surface of a flower vase.',stock:0}

@@ -16,7 +16,7 @@ export default function Install(){
    window.removeEventListener('potion-ready',available)
   }
  },[])
- if(installed)return null
+ if(installed)return <a className="get-download" href="/app/mobile/">Open LUVPOTION →</a>
  async function install(){
   const prompt=window.potionInstall
   if(!prompt)return
@@ -51,7 +51,7 @@ export default function Install(){
     </ol>
    </section>
    {ready&&<button onClick={install}>Install web app</button>}
-   <a className="get-skip" href="#explore">Continue in browser ↓</a>
+   <a className="get-skip" href="/app/mobile/">Open the app in your browser →</a>
   </div>
  </section>
 }

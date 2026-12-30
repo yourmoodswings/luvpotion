@@ -3,15 +3,23 @@
   "short_name": "LUVPOTION",
   "id": "/app",
   "scope": "/",
-  "start_url": "/app/",
+  "start_url": "/app/mobile/",
   "lang": "en",
   "description": "Discover African art, visit exhibitions and read ROOTS stories.",
-  "categories": ["art", "education", "shopping"],
+  "categories": [
+    "art",
+    "education",
+    "shopping"
+  ],
   "display": "standalone",
   "theme_color": "#f3f0e7",
   "background_color": "#f3f0e7",
   "icons": [
-    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "/potion-192.png",
       "sizes": "192x192",
@@ -26,19 +34,19 @@
   "shortcuts": [
     {
       "name": "Shop",
-      "url": "/drops"
+      "url": "/app/mobile/#Shop"
     },
     {
       "name": "Exhibitions",
-      "url": "/exhibitions"
+      "url": "/app/mobile/#Gallery"
     },
     {
       "name": "ROOTS",
-      "url": "/roots/"
+      "url": "/app/mobile/#ROOTS"
     },
     {
       "name": "Auctions",
-      "url": "/auctions"
+      "url": "/app/mobile/#Auctions"
     }
   ]
 }

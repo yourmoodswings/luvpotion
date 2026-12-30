@@ -1,3 +1,4 @@
+import {exhibition,vases} from './series'
 import 'react-native-url-polyfill/auto'
 import * as Secure from 'expo-secure-store'
 import {createClient} from '@supabase/supabase-js'
@@ -17,6 +18,9 @@ export async function get(query){
  return data
 }
 export const published=category=>get(db.rpc('lp_public',{category}))
+export function offlineStories(){
+ return library.filter(s=>s.title&&s.body?.length).map(s=>({...s,image:null}))
+}
 export function stories(rows){
  const originals=new Map(library.map(s=>[s.id,s]))
  const result=rows.filter(r=>r.content).map(({slug,content})=>{
@@ -27,18 +31,18 @@ export function stories(rows){
 }
 export async function catalogue(){
  const [shows,custom,shop,auctions]=await Promise.all([
- get(db.from('shows').select('id,title,story,works,profiles(name)').eq('status','published').order('updated',{ascending:false})),
+ get(db.from('shows').select('id,owner,title,story,works,profiles(id,name,city,bio)').eq('status','published').order('updated',{ascending:false})),
  published('exhibitions'),published('shop'),published('auctions')])
  const list=await Promise.all(shows.map(async s=>{
  const photos=await Promise.all(s.works.map(async w=>({...w,src:(await db.storage.from('artwork').createSignedUrl(w.path,1800)).data?.signedUrl})))
- return {title:s.title,text:s.story,artist:s.profiles?.name,path:'/exhibitions/view/'+s.id,photos,cover:photos[0]?.src}
+ return {owner:s.owner,profile:s.profiles,title:s.title,text:s.story,artist:s.profiles?.name,path:'/exhibitions/view/'+s.id,photos,cover:photos[0]?.src}
  }))
  function merge(rows,section,base){
  const map=new Map(base.map(s=>[s.slug,s]))
  for(const r of rows)if(r.content)map.set(r.slug,{...map.get(r.slug),...r.content,slug:r.slug});else map.delete(r.slug)
  return [...map.values()].map(s=>({...s,path:'/'+section+'/'+s.slug}))
  }
- return {shows:[...list,...merge(custom,'exhibitions',[{slug:'metavase',title:'IKA · METAVASE',artist:'Anietie James Ekiko',text:'A towel, cement and a painted schoolyard. Follow the folds from fabric to finished form.',cover:'/pocket-ika.webp'}])],
- shop:merge(shop,'drops',[{slug:'metavase-flower-vase',title:'IKA — Vase 1',artist:'Anietie James Ekiko',cover:'/pocket-ika.webp',text:'A painted schoolyard wraps around the folds of reclaimed cloth set in cement.'}]),
- auctions:auctions.filter(r=>r.content).map(r=>({...r.content,path:'/auctions'}))}
+ return {shows:[...list,...merge(custom,'exhibitions',[exhibition,{slug:'metavase',owner:'the-maker',title:'IKA · METAVASE',artist:'Anietie James Ekiko',text:'A towel, cement and a painted schoolyard. Follow the folds from fabric to finished form.',cover:'/pocket-ika.webp'}])],
+ shop:merge(shop,'drops',[vases,{slug:'metavase-flower-vase',category:'Sculpture',collection:'metavase',title:'IKA — Vase 1',artist:'Anietie James Ekiko',cover:'/pocket-ika.webp',text:'A painted schoolyard wraps around the folds of reclaimed cloth set in cement.'}]),
+ auctions:auctions.filter(r=>r.content).map(r=>({...r.content,slug:r.slug,path:'/auctions'}))}
 }

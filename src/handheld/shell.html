@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUVPOTION</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf6eb">
+<meta name="apple-mobile-web-app-title" content="LUVPOTION">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/community.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/potion-192.png">
+<style>
+html,body,#root{margin:0;height:100%;background:#faf6eb;overflow:hidden;overscroll-behavior:none}
+#root{display:flex;flex-direction:column;height:100dvh}
+body{-webkit-text-size-adjust:100%}
+input,textarea{font-size:16px!important}
+.boot{margin:auto;width:72px;height:72px;border-radius:18px}
+dialog{max-width:min(84%,360px);background:#faf6eb;color:#241c19;padding:22px;border:none;border-radius:20px;font:16px/1.5 system-ui;box-sizing:border-box}
+dialog::backdrop{background:#241c1977}
+dialog p{white-space:pre-line;margin:0 0 18px}
+dialog button{border:1px solid #b8aea2;background:transparent;color:inherit;min-height:44px;font:600 15px system-ui;border-radius:24px;display:block;width:100%;margin-top:8px}
+dialog button:last-child{background:#241c19;color:#faf6eb}
+</style>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')</script>
+<script type="module" src="MOBILE_ENTRY"></script>
+</head><body><div id="root"><img class="boot" src="/apple-touch-icon.png" alt="Opening LUVPOTION"></div></body></html>
